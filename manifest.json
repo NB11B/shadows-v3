@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "nb11b.shadows-v3",
+  "name": "SHADOWS v3 Launcher",
+  "version": "1.0.0",
+  "author": "NB11B",
+  "description": "Open the separately installed SHADOWS v3 mathematics lab from the Omarchy bar. Requires shadows-v3 on PATH.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "ShadowsLauncher.qml"
+  },
+  "barWidget": {
+    "displayName": "SHADOWS v3",
+    "description": "Launch the SHADOWS v3 desktop app",
+    "category": "Launchers",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

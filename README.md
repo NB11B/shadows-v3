@@ -185,6 +185,16 @@ After building, run `bin/install` to install a launcher under your user account.
 
 For NVIDIA acceleration, install a compatible CUDA toolkit and driver, then run `SHADOWS_CUDA_ARCH=sm_120 bin/build` with the target appropriate for your GPU. Run `bin/install` again to update the installed copy. The off setting skips compilation and leaves previously built CUDA binaries intact.
 
+## Optional Omarchy bar launcher
+
+The [shell plugin](manifest.json) adds a △ button to the bar. Clicking it runs `shadows-v3`. The [preview](preview.png) shows the desktop app it opens. Install the app first with `bin/install` as described above, then check that `command -v shadows-v3` finds the executable in your session.
+
+```sh
+omarchy plugin add https://github.com/NB11B/shadows-v3.git --enable
+```
+
+The launcher uses the Omarchy bar API. It does not build the app, install dependencies or read your calculation history. To hide the button, run `omarchy plugin disable nb11b.shadows-v3`. The desktop app remains installed.
+
 ## Included in this repository
 
 | Component | Source |
