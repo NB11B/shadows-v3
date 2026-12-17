@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+bin/build
+if [ -r ../SHADOWS.sqlite3 ]; then export SHADOWS_GRAPH="$PWD/../SHADOWS.sqlite3"; fi
+export PYTHONPATH=backend OPENBLAS_NUM_THREADS=1
+python -m unittest discover tests
+cd build
+tmp=$(mktemp -d)
+trap 'python -c "import shutil,sys;shutil.rmtree(sys.argv[1])" "$tmp"' EXIT
+export QT_QPA_PLATFORMTHEME=basic XDG_CONFIG_HOME=$tmp/config XDG_DATA_HOME=$tmp/data QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+./shadows-v3 --smoke

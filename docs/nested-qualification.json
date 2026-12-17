@@ -1,0 +1,1293 @@
+{
+ "atlas": {
+  "nodes": 4226230,
+  "edges": 4561662,
+  "matches": [
+   {
+    "arity": 0,
+    "word": "",
+    "cell": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "rank": "0",
+    "count": 1668,
+    "group": "Root",
+    "label": "0 ports   ·   1,668 blocks   ·   0 edges"
+   },
+   {
+    "arity": 1,
+    "word": "DDBRR",
+    "cell": [
+     2,
+     0,
+     1,
+     2
+    ],
+    "rank": "0",
+    "count": 4089637,
+    "group": "Incidence",
+    "label": "1 ports   ·   4,089,637 blocks   ·   4,089,637 edges"
+   },
+   {
+    "arity": 2,
+    "word": "DDDBBRRR",
+    "cell": [
+     3,
+     0,
+     2,
+     3
+    ],
+    "rank": "0",
+    "count": 68495,
+    "group": "Incidence",
+    "label": "2 ports   ·   68,495 blocks   ·   136,990 edges"
+   },
+   {
+    "arity": 3,
+    "word": "DDDDBBBRRRR",
+    "cell": [
+     4,
+     0,
+     3,
+     4
+    ],
+    "rank": "0",
+    "count": 39060,
+    "group": "Incidence",
+    "label": "3 ports   ·   39,060 blocks   ·   117,180 edges"
+   },
+   {
+    "arity": 4,
+    "word": "DDDDDBBBBRRRRR",
+    "cell": [
+     5,
+     0,
+     4,
+     5
+    ],
+    "rank": "0",
+    "count": 13867,
+    "group": "Incidence",
+    "label": "4 ports   ·   13,867 blocks   ·   55,468 edges"
+   },
+   {
+    "arity": 5,
+    "word": "DDDDDDBBBBBRRRRRR",
+    "cell": [
+     6,
+     0,
+     5,
+     6
+    ],
+    "rank": "0",
+    "count": 6027,
+    "group": "Incidence",
+    "label": "5 ports   ·   6,027 blocks   ·   30,135 edges"
+   },
+   {
+    "arity": 6,
+    "word": "DDDDDDDBBBBBBRRRRRRR",
+    "cell": [
+     7,
+     0,
+     6,
+     7
+    ],
+    "rank": "0",
+    "count": 2820,
+    "group": "Incidence",
+    "label": "6 ports   ·   2,820 blocks   ·   16,920 edges"
+   },
+   {
+    "arity": 7,
+    "word": "DDDDDDDDBBBBBBBRRRRRRRR",
+    "cell": [
+     8,
+     0,
+     7,
+     8
+    ],
+    "rank": "0",
+    "count": 1518,
+    "group": "Incidence",
+    "label": "7 ports   ·   1,518 blocks   ·   10,626 edges"
+   },
+   {
+    "arity": 8,
+    "word": "DDDDDDDDDBBBBBBBBRRRRRRRRR",
+    "cell": [
+     9,
+     0,
+     8,
+     9
+    ],
+    "rank": "0",
+    "count": 935,
+    "group": "Incidence",
+    "label": "8 ports   ·   935 blocks   ·   7,480 edges"
+   },
+   {
+    "arity": 9,
+    "word": "DDDDDDDDDDBBBBBBBBBRRRRRRRRRR",
+    "cell": [
+     10,
+     0,
+     9,
+     10
+    ],
+    "rank": "0",
+    "count": 550,
+    "group": "Incidence",
+    "label": "9 ports   ·   550 blocks   ·   4,950 edges"
+   },
+   {
+    "arity": 10,
+    "word": "DDDDDDDDDDDBBBBBBBBBBRRRRRRRRRRR",
+    "cell": [
+     11,
+     0,
+     10,
+     11
+    ],
+    "rank": "0",
+    "count": 460,
+    "group": "Incidence",
+    "label": "10 ports   ·   460 blocks   ·   4,600 edges"
+   },
+   {
+    "arity": 11,
+    "word": "DDDDDDDDDDDDBBBBBBBBBBBRRRRRRRRRRRR",
+    "cell": [
+     12,
+     0,
+     11,
+     12
+    ],
+    "rank": "0",
+    "count": 289,
+    "group": "Incidence",
+    "label": "11 ports   ·   289 blocks   ·   3,179 edges"
+   },
+   {
+    "arity": 12,
+    "word": "DDDDDDDDDDDDDBBBBBBBBBBBBRRRRRRRRRRRRR",
+    "cell": [
+     13,
+     0,
+     12,
+     13
+    ],
+    "rank": "0",
+    "count": 232,
+    "group": "Incidence",
+    "label": "12 ports   ·   232 blocks   ·   2,784 edges"
+   },
+   {
+    "arity": 13,
+    "word": "DDDDDDDDDDDDDDBBBBBBBBBBBBBRRRRRRRRRRRRRR",
+    "cell": [
+     14,
+     0,
+     13,
+     14
+    ],
+    "rank": "0",
+    "count": 235,
+    "group": "Incidence",
+    "label": "13 ports   ·   235 blocks   ·   3,055 edges"
+   },
+   {
+    "arity": 14,
+    "word": "DDDDDDDDDDDDDDDBBBBBBBBBBBBBBRRRRRRRRRRRRRRR",
+    "cell": [
+     15,
+     0,
+     14,
+     15
+    ],
+    "rank": "0",
+    "count": 164,
+    "group": "Incidence",
+    "label": "14 ports   ·   164 blocks   ·   2,296 edges"
+   },
+   {
+    "arity": 15,
+    "word": "DDDDDDDDDDDDDDDDBBBBBBBBBBBBBBBRRRRRRRRRRRRRRRR",
+    "cell": [
+     16,
+     0,
+     15,
+     16
+    ],
+    "rank": "0",
+    "count": 150,
+    "group": "Incidence",
+    "label": "15 ports   ·   150 blocks   ·   2,250 edges"
+   },
+   {
+    "arity": 16,
+    "word": "DDDDDDDDDDDDDDDDDBBBBBBBBBBBBBBBBRRRRRRRRRRRRRRRRR",
+    "cell": [
+     17,
+     0,
+     16,
+     17
+    ],
+    "rank": "0",
+    "count": 4632,
+    "group": "Incidence",
+    "label": "16 ports   ·   4,632 blocks   ·   74,112 edges"
+   }
+  ],
+  "device": "CUDA incidence"
+ },
+ "cases": [
+  [
+   "avg(x(1/2),1)",
+   "abstract",
+   "3/4",
+   0.834452,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(x(1/2),1)",
+   "geometric",
+   "3/4",
+   0.723336,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(x(1/2),1)",
+   "logarithmic",
+   "≈ 0.75",
+   0.605877,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(x(1/2),1)",
+   "recursive_or_fractal",
+   "3/4",
+   0.780593,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(y(3/4),1)",
+   "abstract",
+   "7/8",
+   0.837186,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(y(3/4),1)",
+   "geometric",
+   "7/8",
+   0.723629,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(y(3/4),1)",
+   "logarithmic",
+   "≈ 0.875",
+   0.606069,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(y(3/4),1)",
+   "recursive_or_fractal",
+   "7/8",
+   0.777816,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(one(),1)",
+   "abstract",
+   "1",
+   0.686869,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(one(),1)",
+   "geometric",
+   "1",
+   0.444714,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(one(),1)",
+   "logarithmic",
+   "≈ 1",
+   0.612557,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(one(),1)",
+   "recursive_or_fractal",
+   "1",
+   0.576529,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(neg1(),1)",
+   "abstract",
+   "0",
+   0.671984,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(neg1(),1)",
+   "geometric",
+   "≈ -1e-12",
+   0.447457,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(neg1(),1)",
+   "logarithmic",
+   "≈ -1.55e-11",
+   0.603909,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(neg1(),1)",
+   "recursive_or_fractal",
+   "0",
+   0.584582,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(two(),1)",
+   "abstract",
+   "3/2",
+   0.683314,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(two(),1)",
+   "geometric",
+   "≈ 1.5",
+   0.687249,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(two(),1)",
+   "logarithmic",
+   "≈ 1.5",
+   0.615215,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(two(),1)",
+   "recursive_or_fractal",
+   "3/2",
+   0.827863,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(i(),1)",
+   "abstract",
+   "≈ 0.5+0.5j",
+   0.686869,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(i(),1)",
+   "geometric",
+   "≈ 0.5+0.5j",
+   0.738642,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(i(),1)",
+   "logarithmic",
+   "≈ 0.500000001+0.499999999j",
+   0.609396,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(i(),1)",
+   "recursive_or_fractal",
+   "≈ 0.5+0.5j",
+   0.602284,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(e(),1)",
+   "abstract",
+   "≈ 1.859140914",
+   0.682459,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(e(),1)",
+   "geometric",
+   "≈ 1.859140914",
+   0.756729,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(e(),1)",
+   "logarithmic",
+   "≈ 1.859140914",
+   0.622187,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(e(),1)",
+   "recursive_or_fractal",
+   "≈ 1.859140914",
+   0.612196,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(pi(),1)",
+   "abstract",
+   "≈ 2.070796325",
+   0.673387,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(pi(),1)",
+   "geometric",
+   "≈ 2.070796325",
+   0.756418,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(pi(),1)",
+   "logarithmic",
+   "≈ 2.070796325",
+   0.73002,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(pi(),1)",
+   "recursive_or_fractal",
+   "≈ 2.070796325",
+   0.788458,
+   "CUDA inverse · 16/16"
+  ],
+  [
+   "avg(exp(1/2),1)",
+   "abstract",
+   "≈ 1.324360635",
+   0.824381,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(exp(1/2),1)",
+   "geometric",
+   "≈ 1.324360635",
+   0.762672,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(exp(1/2),1)",
+   "logarithmic",
+   "≈ 1.324360635",
+   0.606817,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(exp(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 1.324360635",
+   0.805692,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(ln(1/2),1)",
+   "abstract",
+   "≈ 0.1534264097",
+   0.837209,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(ln(1/2),1)",
+   "geometric",
+   "≈ 0.1534264097",
+   0.742762,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(ln(1/2),1)",
+   "logarithmic",
+   "≈ 0.1534264097",
+   0.605977,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(ln(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.1534264097",
+   0.780714,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(inv(1/2),1)",
+   "abstract",
+   "3/2",
+   0.84036,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(inv(1/2),1)",
+   "geometric",
+   "3/2",
+   0.777042,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(inv(1/2),1)",
+   "logarithmic",
+   "≈ 1.5",
+   0.605465,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(inv(1/2),1)",
+   "recursive_or_fractal",
+   "3/2",
+   0.78958,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(half(1/2),1)",
+   "abstract",
+   "5/8",
+   0.84484,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(half(1/2),1)",
+   "geometric",
+   "5/8",
+   0.752033,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(half(1/2),1)",
+   "logarithmic",
+   "≈ 0.625",
+   0.603343,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(half(1/2),1)",
+   "recursive_or_fractal",
+   "5/8",
+   0.774478,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(minus(1/2),1)",
+   "abstract",
+   "1/4",
+   0.830763,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(minus(1/2),1)",
+   "geometric",
+   "1/4",
+   0.743111,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(minus(1/2),1)",
+   "logarithmic",
+   "≈ 0.25",
+   0.605465,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(minus(1/2),1)",
+   "recursive_or_fractal",
+   "1/4",
+   0.769914,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqrt(1/2),1)",
+   "abstract",
+   "≈ 0.8535533906",
+   0.84484,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqrt(1/2),1)",
+   "geometric",
+   "≈ 0.8535533906",
+   0.745676,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqrt(1/2),1)",
+   "logarithmic",
+   "≈ 0.8535533906",
+   0.606234,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqrt(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.8535533906",
+   0.774175,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqr(1/2),1)",
+   "abstract",
+   "5/8",
+   0.838118,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqr(1/2),1)",
+   "geometric",
+   "5/8",
+   0.773438,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqr(1/2),1)",
+   "logarithmic",
+   "≈ 0.625",
+   0.606024,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sqr(1/2),1)",
+   "recursive_or_fractal",
+   "5/8",
+   0.789803,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sigma(1/2),1)",
+   "abstract",
+   "≈ 0.8112296656",
+   0.832306,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sigma(1/2),1)",
+   "geometric",
+   "≈ 0.8112296656",
+   0.735145,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sigma(1/2),1)",
+   "logarithmic",
+   "≈ 0.8112296656",
+   0.60481,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sigma(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.8112296656",
+   0.750192,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sin(1/2),1)",
+   "abstract",
+   "≈ 0.7397127693",
+   0.821584,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sin(1/2),1)",
+   "geometric",
+   "≈ 0.7397127702",
+   0.746571,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sin(1/2),1)",
+   "logarithmic",
+   "≈ 0.7397127693",
+   0.601897,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sin(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7397127693",
+   0.774208,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cos(1/2),1)",
+   "abstract",
+   "≈ 0.9387912809",
+   0.834224,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cos(1/2),1)",
+   "geometric",
+   "≈ 0.9387912805",
+   0.742437,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cos(1/2),1)",
+   "logarithmic",
+   "≈ 0.9387912809-2e-12j",
+   0.599639,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cos(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.9387912809",
+   0.766498,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tan(1/2),1)",
+   "abstract",
+   "≈ 0.7731512449",
+   0.837209,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tan(1/2),1)",
+   "geometric",
+   "≈ 0.7731512449",
+   0.755813,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tan(1/2),1)",
+   "logarithmic",
+   "≈ 0.7731512449",
+   0.60405,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tan(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7731512449",
+   0.759887,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcsin(1/2),1)",
+   "abstract",
+   "≈ 0.7617993873",
+   0.841921,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcsin(1/2),1)",
+   "geometric",
+   "≈ 0.7617993873",
+   0.762303,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcsin(1/2),1)",
+   "logarithmic",
+   "≈ 0.7617993873+3e-12j",
+   0.603707,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcsin(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7617993878",
+   0.751892,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arccos(1/2),1)",
+   "abstract",
+   "≈ 1.023598775",
+   0.837209,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arccos(1/2),1)",
+   "geometric",
+   "≈ 1.023598775",
+   0.751285,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arccos(1/2),1)",
+   "logarithmic",
+   "≈ 1.023598775+2e-12j",
+   0.603893,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arccos(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 1.023598775",
+   0.759146,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arctan(1/2),1)",
+   "abstract",
+   "≈ 0.731823804",
+   0.852119,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arctan(1/2),1)",
+   "geometric",
+   "≈ 0.731823804",
+   0.740164,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arctan(1/2),1)",
+   "logarithmic",
+   "≈ 0.731823804",
+   0.60106,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arctan(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7318238045",
+   0.763173,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sinh(1/2),1)",
+   "abstract",
+   "≈ 0.7605476527",
+   0.84484,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sinh(1/2),1)",
+   "geometric",
+   "≈ 0.7605476527",
+   0.759604,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sinh(1/2),1)",
+   "logarithmic",
+   "≈ 0.7605476527",
+   0.602166,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(sinh(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7605476527",
+   0.784206,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cosh(1/2),1)",
+   "abstract",
+   "≈ 1.063812983",
+   0.838728,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cosh(1/2),1)",
+   "geometric",
+   "≈ 1.063812983",
+   0.740634,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cosh(1/2),1)",
+   "logarithmic",
+   "≈ 1.063812983",
+   0.601732,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(cosh(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 1.063812983",
+   0.768856,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tanh(1/2),1)",
+   "abstract",
+   "≈ 0.7310585786",
+   0.82797,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tanh(1/2),1)",
+   "geometric",
+   "≈ 0.7310585786",
+   0.771424,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tanh(1/2),1)",
+   "logarithmic",
+   "≈ 0.7310585786",
+   0.60185,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(tanh(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7310585786",
+   0.754818,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arsinh(1/2),1)",
+   "abstract",
+   "≈ 0.7406059125",
+   0.841921,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arsinh(1/2),1)",
+   "geometric",
+   "≈ 0.7406059125",
+   0.741999,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arsinh(1/2),1)",
+   "logarithmic",
+   "≈ 0.7406059125",
+   0.603363,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arsinh(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7406059125",
+   0.761942,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcosh(3/2),1)",
+   "abstract",
+   "≈ 0.9812118251",
+   0.84484,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcosh(3/2),1)",
+   "geometric",
+   "≈ 0.9812118251",
+   0.737044,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcosh(3/2),1)",
+   "logarithmic",
+   "≈ 0.981211825",
+   0.601952,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(arcosh(3/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.9812118251",
+   0.759675,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(artanh(1/2),1)",
+   "abstract",
+   "≈ 0.7746530722",
+   0.838728,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(artanh(1/2),1)",
+   "geometric",
+   "≈ 0.7746530722",
+   0.758886,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(artanh(1/2),1)",
+   "logarithmic",
+   "≈ 0.7746530722",
+   0.601357,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(artanh(1/2),1)",
+   "recursive_or_fractal",
+   "≈ 0.7746530722",
+   0.749967,
+   "CUDA inverse · 24/24"
+  ],
+  [
+   "avg(add(1/2, 3/4),1)",
+   "abstract",
+   "9/8",
+   0.755876,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(add(1/2, 3/4),1)",
+   "geometric",
+   "9/8",
+   0.730592,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(add(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 1.125",
+   0.600388,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(add(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "9/8",
+   0.763435,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(sub(1/2, 3/4),1)",
+   "abstract",
+   "3/8",
+   0.756177,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(sub(1/2, 3/4),1)",
+   "geometric",
+   "3/8",
+   0.748507,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(sub(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.375",
+   0.599045,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(sub(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "3/8",
+   0.763646,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(mul(1/2, 3/4),1)",
+   "abstract",
+   "11/16",
+   0.751088,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(mul(1/2, 3/4),1)",
+   "geometric",
+   "11/16",
+   0.720054,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(mul(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.6875",
+   0.600578,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(mul(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "11/16",
+   0.74722,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(div(1/2, 3/4),1)",
+   "abstract",
+   "5/6",
+   0.745029,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(div(1/2, 3/4),1)",
+   "geometric",
+   "5/6",
+   0.755427,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(div(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.8333333333",
+   0.601153,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(div(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "5/6",
+   0.76408,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(log(1/2, 3/4),1)",
+   "abstract",
+   "≈ 0.7075187496",
+   0.765719,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(log(1/2, 3/4),1)",
+   "geometric",
+   "≈ 0.7075187496",
+   0.732227,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(log(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.7075187497",
+   0.600136,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(log(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "≈ 0.7075187497",
+   0.770586,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(pow(1/2, 3/4),1)",
+   "abstract",
+   "≈ 0.7973017788",
+   0.77446,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(pow(1/2, 3/4),1)",
+   "geometric",
+   "≈ 0.7973017787",
+   0.70672,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(pow(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.7973017787",
+   0.599385,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(pow(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "≈ 0.7973017788",
+   0.764346,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(avg(1/2, 3/4),1)",
+   "abstract",
+   "13/16",
+   0.772106,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(avg(1/2, 3/4),1)",
+   "geometric",
+   "13/16",
+   0.723627,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(avg(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.8125",
+   0.597077,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(avg(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "13/16",
+   0.754577,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(hypot(1/2, 3/4),1)",
+   "abstract",
+   "≈ 0.9506939094",
+   0.778139,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(hypot(1/2, 3/4),1)",
+   "geometric",
+   "≈ 0.9506939094",
+   0.746934,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(hypot(1/2, 3/4),1)",
+   "logarithmic",
+   "≈ 0.9506939094",
+   0.600099,
+   "CUDA inverse · 32/32"
+  ],
+  [
+   "avg(hypot(1/2, 3/4),1)",
+   "recursive_or_fractal",
+   "≈ 0.9506939094",
+   0.754026,
+   "CUDA inverse · 32/32"
+  ]
+ ],
+ "30": [
+  "265252859812191058636308480000000",
+  [
+   9,
+   31,
+   111,
+   415,
+   961
+  ],
+  "CUDA inverse · 240/240"
+ ],
+ "60": [
+  "8320987112741390144276341183223364380754172606361245952449277696409600000000000000",
+  [
+   9,
+   31,
+   111,
+   415,
+   1599,
+   3721
+  ],
+  "CUDA inverse · 480/480"
+ ],
+ "90": [
+  "1485715964481761497309522733620825737885569961284688766942216863704985393094065876545992131370884059645617234469978112000000000000000000000",
+  [
+   9,
+   31,
+   111,
+   415,
+   1599,
+   6200,
+   8281
+  ],
+  "CUDA inverse · 720/720"
+ ]
+}

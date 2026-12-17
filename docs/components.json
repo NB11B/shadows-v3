@@ -1,0 +1,1218 @@
+{
+  "nodes": [
+    {
+      "id": "backend/atlas.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/codec.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/constructions.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/continuation.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/engine.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/grammar.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/growth.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/history.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/kernels.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/lanes.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/mapping.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/native.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/nested.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/ontology.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/populate.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/predictor.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/shadows_jepa/construct.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/shadows_jepa/ingest.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/shadows_jepa/learn.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/values.py",
+      "type": "file"
+    },
+    {
+      "id": "backend/worker.py",
+      "type": "file"
+    },
+    {
+      "id": "ipc:accept",
+      "type": "command"
+    },
+    {
+      "id": "src/Main.qml",
+      "type": "file"
+    },
+    {
+      "id": "ipc:atlas",
+      "type": "command"
+    },
+    {
+      "id": "ipc:calculate",
+      "type": "command"
+    },
+    {
+      "id": "ipc:graph",
+      "type": "command"
+    },
+    {
+      "id": "ipc:inspect",
+      "type": "command"
+    },
+    {
+      "id": "ipc:invert",
+      "type": "command"
+    },
+    {
+      "id": "ipc:lanes",
+      "type": "command"
+    },
+    {
+      "id": "ipc:locate",
+      "type": "command"
+    },
+    {
+      "id": "ipc:member",
+      "type": "command"
+    },
+    {
+      "id": "ipc:receipt",
+      "type": "command"
+    },
+    {
+      "id": "ipc:replay",
+      "type": "command"
+    },
+    {
+      "id": "ipc:search",
+      "type": "command"
+    },
+    {
+      "id": "ipc:solve",
+      "type": "command"
+    },
+    {
+      "id": "ipc:spatial",
+      "type": "command"
+    },
+    {
+      "id": "ipc:sweep",
+      "type": "command"
+    },
+    {
+      "id": "ipc:tree",
+      "type": "command"
+    },
+    {
+      "id": "src/main.cpp",
+      "type": "file"
+    },
+    {
+      "id": "src/backend.cpp",
+      "type": "file"
+    },
+    {
+      "id": "src/theme.cpp",
+      "type": "file"
+    },
+    {
+      "id": "src/SpaceView.qml",
+      "type": "file"
+    },
+    {
+      "id": "data/Map.json",
+      "type": "file"
+    },
+    {
+      "id": "data/study.json",
+      "type": "file"
+    },
+    {
+      "id": "data/shadows_analytic_core.cprime",
+      "type": "file"
+    },
+    {
+      "id": "bin/populate",
+      "type": "file"
+    },
+    {
+      "id": "bin/build",
+      "type": "file"
+    },
+    {
+      "id": "bin/engines",
+      "type": "file"
+    },
+    {
+      "id": "bin/run",
+      "type": "file"
+    },
+    {
+      "id": "bin/install",
+      "type": "file"
+    },
+    {
+      "id": "build/wire",
+      "type": "native"
+    },
+    {
+      "id": "vendor/wire.cu",
+      "type": "source"
+    },
+    {
+      "id": "build/inverse",
+      "type": "native"
+    },
+    {
+      "id": "vendor/inverse.cu",
+      "type": "source"
+    },
+    {
+      "id": "build/atlas",
+      "type": "native"
+    },
+    {
+      "id": "vendor/atlas.cu",
+      "type": "source"
+    },
+    {
+      "id": "build/cprime/bin/cprime",
+      "type": "native"
+    },
+    {
+      "id": "vendor/cprime",
+      "type": "source"
+    },
+    {
+      "id": "profile",
+      "type": "database"
+    },
+    {
+      "id": "snapshot",
+      "type": "database"
+    },
+    {
+      "id": "shadows-v3.pro",
+      "type": "file"
+    },
+    {
+      "id": "src/backend.h",
+      "type": "file"
+    },
+    {
+      "id": "src/theme.h",
+      "type": "file"
+    },
+    {
+      "id": "src/resources.qrc",
+      "type": "file"
+    },
+    {
+      "id": "Workbench",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Ontology Explorer",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Pascal Universe",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Mapped Universe",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Calculation Ledger",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Prefix & Equivalence",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "DTBR Construction",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Verification",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Runtime Telemetry",
+      "type": "legacy workspace"
+    },
+    {
+      "id": "Archive & Sessions",
+      "type": "legacy workspace"
+    }
+  ],
+  "edges": [
+    {
+      "source": "backend/atlas.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/atlas.py:8"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/constructions.py:9"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/constructions.py:10"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/history.py",
+      "evidence": "backend/constructions.py:11"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/constructions.py:12"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/history.py",
+      "evidence": "backend/constructions.py:13"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/constructions.py:14"
+    },
+    {
+      "source": "backend/constructions.py",
+      "relation": "imports",
+      "target": "backend/ontology.py",
+      "evidence": "backend/constructions.py:501"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/engine.py:13"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "imports",
+      "target": "backend/history.py",
+      "evidence": "backend/engine.py:14"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "imports",
+      "target": "backend/native.py",
+      "evidence": "backend/engine.py:15"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "imports",
+      "target": "backend/predictor.py",
+      "evidence": "backend/engine.py:204"
+    },
+    {
+      "source": "backend/growth.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/growth.py:10"
+    },
+    {
+      "source": "backend/growth.py",
+      "relation": "imports",
+      "target": "backend/ontology.py",
+      "evidence": "backend/growth.py:11"
+    },
+    {
+      "source": "backend/growth.py",
+      "relation": "imports",
+      "target": "backend/values.py",
+      "evidence": "backend/growth.py:12"
+    },
+    {
+      "source": "backend/history.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/history.py:9"
+    },
+    {
+      "source": "backend/kernels.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/kernels.py:5"
+    },
+    {
+      "source": "backend/kernels.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/kernels.py:6"
+    },
+    {
+      "source": "backend/kernels.py",
+      "relation": "imports",
+      "target": "backend/continuation.py",
+      "evidence": "backend/kernels.py:160"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/lanes.py:12"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/lanes.py:13"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "imports",
+      "target": "backend/kernels.py",
+      "evidence": "backend/lanes.py:14"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/lanes.py:15"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "imports",
+      "target": "backend/predictor.py",
+      "evidence": "backend/lanes.py:16"
+    },
+    {
+      "source": "backend/mapping.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/mapping.py:8"
+    },
+    {
+      "source": "backend/mapping.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/mapping.py:9"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/continuation.py",
+      "evidence": "backend/nested.py:10"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/nested.py:11"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/nested.py:12"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/nested.py:13"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/predictor.py",
+      "evidence": "backend/nested.py:14"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/nested.py:382"
+    },
+    {
+      "source": "backend/nested.py",
+      "relation": "imports",
+      "target": "backend/kernels.py",
+      "evidence": "backend/nested.py:383"
+    },
+    {
+      "source": "backend/ontology.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/ontology.py:6"
+    },
+    {
+      "source": "backend/ontology.py",
+      "relation": "imports",
+      "target": "backend/values.py",
+      "evidence": "backend/ontology.py:12"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/codec.py",
+      "evidence": "backend/populate.py:6"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/populate.py:7"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/grammar.py",
+      "evidence": "backend/populate.py:8"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/populate.py:9"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/nested.py",
+      "evidence": "backend/populate.py:10"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/predictor.py",
+      "evidence": "backend/populate.py:11"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/nested.py",
+      "evidence": "backend/populate.py:196"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/populate.py:245"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/nested.py",
+      "evidence": "backend/populate.py:246"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "imports",
+      "target": "backend/worker.py",
+      "evidence": "backend/populate.py:247"
+    },
+    {
+      "source": "backend/predictor.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/construct.py",
+      "evidence": "backend/predictor.py:6"
+    },
+    {
+      "source": "backend/predictor.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/ingest.py",
+      "evidence": "backend/predictor.py:7"
+    },
+    {
+      "source": "backend/predictor.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/learn.py",
+      "evidence": "backend/predictor.py:8"
+    },
+    {
+      "source": "backend/predictor.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/predictor.py:20"
+    },
+    {
+      "source": "backend/shadows_jepa/construct.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/ingest.py",
+      "evidence": "backend/shadows_jepa/construct.py:14"
+    },
+    {
+      "source": "backend/shadows_jepa/learn.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/construct.py",
+      "evidence": "backend/shadows_jepa/learn.py:25"
+    },
+    {
+      "source": "backend/shadows_jepa/learn.py",
+      "relation": "imports",
+      "target": "backend/shadows_jepa/ingest.py",
+      "evidence": "backend/shadows_jepa/learn.py:26"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/worker.py:10"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/constructions.py",
+      "evidence": "backend/worker.py:50"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/growth.py",
+      "evidence": "backend/worker.py:51"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/worker.py:69"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/ontology.py",
+      "evidence": "backend/worker.py:88"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/worker.py:310"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/values.py",
+      "evidence": "backend/worker.py:435"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/atlas.py",
+      "evidence": "backend/worker.py:105"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/worker.py:141"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/nested.py",
+      "evidence": "backend/worker.py:142"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/engine.py",
+      "evidence": "backend/worker.py:160"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/lanes.py",
+      "evidence": "backend/worker.py:164"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/mapping.py",
+      "evidence": "backend/worker.py:233"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/mapping.py",
+      "evidence": "backend/worker.py:256"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "imports",
+      "target": "backend/ontology.py",
+      "evidence": "backend/worker.py:244"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:accept",
+      "evidence": "src/Main.qml:1431"
+    },
+    {
+      "source": "ipc:accept",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:208"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:atlas",
+      "evidence": "src/Main.qml:592"
+    },
+    {
+      "source": "ipc:atlas",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:104"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:calculate",
+      "evidence": "src/Main.qml:216"
+    },
+    {
+      "source": "ipc:calculate",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:163"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:graph",
+      "evidence": "src/Main.qml:261"
+    },
+    {
+      "source": "ipc:graph",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:240"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:inspect",
+      "evidence": "src/Main.qml:325"
+    },
+    {
+      "source": "ipc:inspect",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:216"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:invert",
+      "evidence": "src/Main.qml:958"
+    },
+    {
+      "source": "ipc:invert",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:163"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:lanes",
+      "evidence": "src/Main.qml:137"
+    },
+    {
+      "source": "ipc:lanes",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:163"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:locate",
+      "evidence": "src/Main.qml:1309"
+    },
+    {
+      "source": "ipc:locate",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:104"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:member",
+      "evidence": "src/Main.qml:55"
+    },
+    {
+      "source": "ipc:member",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:104"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:receipt",
+      "evidence": "src/Main.qml:1185"
+    },
+    {
+      "source": "ipc:receipt",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:214"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:replay",
+      "evidence": "src/Main.qml:296"
+    },
+    {
+      "source": "ipc:replay",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:138"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:search",
+      "evidence": "src/Main.qml:806"
+    },
+    {
+      "source": "ipc:search",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:277"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:solve",
+      "evidence": "src/Main.qml:796"
+    },
+    {
+      "source": "ipc:solve",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:194"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:spatial",
+      "evidence": "src/Main.qml:107"
+    },
+    {
+      "source": "ipc:spatial",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:232"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:sweep",
+      "evidence": "src/Main.qml:818"
+    },
+    {
+      "source": "ipc:sweep",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:159"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "requests",
+      "target": "ipc:tree",
+      "evidence": "src/Main.qml:1025"
+    },
+    {
+      "source": "ipc:tree",
+      "relation": "dispatches",
+      "target": "backend/worker.py",
+      "evidence": "backend/worker.py:138"
+    },
+    {
+      "source": "src/main.cpp",
+      "relation": "loads",
+      "target": "src/Main.qml",
+      "evidence": "src/main.cpp:25"
+    },
+    {
+      "source": "src/main.cpp",
+      "relation": "exposes",
+      "target": "src/backend.cpp",
+      "evidence": "src/main.cpp:22"
+    },
+    {
+      "source": "src/main.cpp",
+      "relation": "exposes",
+      "target": "src/theme.cpp",
+      "evidence": "src/main.cpp:23"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "renders",
+      "target": "src/SpaceView.qml",
+      "evidence": "src/Main.qml:1121"
+    },
+    {
+      "source": "src/backend.cpp",
+      "relation": "starts",
+      "target": "backend/worker.py",
+      "evidence": "src/backend.cpp:13"
+    },
+    {
+      "source": "src/backend.cpp",
+      "relation": "reads",
+      "target": "data/Map.json",
+      "evidence": "src/backend.cpp:66"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "reads",
+      "target": "data/Map.json",
+      "evidence": "backend/engine.py:25"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "reads",
+      "target": "data/study.json",
+      "evidence": "backend/engine.py:24"
+    },
+    {
+      "source": "backend/kernels.py",
+      "relation": "reads",
+      "target": "data/shadows_analytic_core.cprime",
+      "evidence": "backend/kernels.py:9"
+    },
+    {
+      "source": "bin/populate",
+      "relation": "starts",
+      "target": "backend/populate.py",
+      "evidence": "bin/populate:8"
+    },
+    {
+      "source": "bin/build",
+      "relation": "runs",
+      "target": "bin/engines",
+      "evidence": "bin/build:4"
+    },
+    {
+      "source": "bin/run",
+      "relation": "launches",
+      "target": "src/main.cpp",
+      "evidence": "bin/run:7"
+    },
+    {
+      "source": "bin/install",
+      "relation": "packages",
+      "target": "bin/run",
+      "evidence": "bin/install:17"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "executes",
+      "target": "build/wire",
+      "evidence": "backend/engine.py:244"
+    },
+    {
+      "source": "bin/engines",
+      "relation": "compiles",
+      "target": "vendor/wire.cu",
+      "evidence": "bin/engines:10"
+    },
+    {
+      "source": "vendor/wire.cu",
+      "relation": "produces",
+      "target": "build/wire",
+      "evidence": "bin/engines:10"
+    },
+    {
+      "source": "backend/engine.py",
+      "relation": "executes",
+      "target": "build/inverse",
+      "evidence": "backend/engine.py:165"
+    },
+    {
+      "source": "bin/engines",
+      "relation": "compiles",
+      "target": "vendor/inverse.cu",
+      "evidence": "bin/engines:7"
+    },
+    {
+      "source": "vendor/inverse.cu",
+      "relation": "produces",
+      "target": "build/inverse",
+      "evidence": "bin/engines:7"
+    },
+    {
+      "source": "backend/atlas.py",
+      "relation": "executes",
+      "target": "build/atlas",
+      "evidence": "backend/atlas.py:41"
+    },
+    {
+      "source": "bin/engines",
+      "relation": "compiles",
+      "target": "vendor/atlas.cu",
+      "evidence": "bin/engines:13"
+    },
+    {
+      "source": "vendor/atlas.cu",
+      "relation": "produces",
+      "target": "build/atlas",
+      "evidence": "bin/engines:13"
+    },
+    {
+      "source": "backend/native.py",
+      "relation": "executes",
+      "target": "build/cprime/bin/cprime",
+      "evidence": "backend/native.py:32"
+    },
+    {
+      "source": "bin/engines",
+      "relation": "compiles",
+      "target": "vendor/cprime",
+      "evidence": "bin/engines:5"
+    },
+    {
+      "source": "vendor/cprime",
+      "relation": "produces",
+      "target": "build/cprime/bin/cprime",
+      "evidence": "bin/engines:5"
+    },
+    {
+      "source": "backend/lanes.py",
+      "relation": "executes",
+      "target": "build/cprime/bin/cprime",
+      "evidence": "backend/lanes.py:158"
+    },
+    {
+      "source": "bin/engines",
+      "relation": "compiles",
+      "target": "vendor/cprime",
+      "evidence": "bin/engines:5"
+    },
+    {
+      "source": "vendor/cprime",
+      "relation": "produces",
+      "target": "build/cprime/bin/cprime",
+      "evidence": "bin/engines:5"
+    },
+    {
+      "source": "backend/worker.py",
+      "relation": "uses",
+      "target": "profile",
+      "evidence": "backend/worker.py:27"
+    },
+    {
+      "source": "backend/growth.py",
+      "relation": "uses",
+      "target": "profile",
+      "evidence": "backend/growth.py:40"
+    },
+    {
+      "source": "backend/populate.py",
+      "relation": "uses",
+      "target": "profile",
+      "evidence": "backend/populate.py:339"
+    },
+    {
+      "source": "backend/atlas.py",
+      "relation": "uses",
+      "target": "snapshot",
+      "evidence": "backend/atlas.py:18"
+    },
+    {
+      "source": "backend/mapping.py",
+      "relation": "uses",
+      "target": "snapshot",
+      "evidence": "backend/mapping.py:107"
+    },
+    {
+      "source": "bin/build",
+      "relation": "configures",
+      "target": "shadows-v3.pro",
+      "evidence": "bin/build:6"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/main.cpp",
+      "evidence": "shadows-v3.pro:4"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/backend.cpp",
+      "evidence": "shadows-v3.pro:4"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/theme.cpp",
+      "evidence": "shadows-v3.pro:4"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/backend.h",
+      "evidence": "shadows-v3.pro:5"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/theme.h",
+      "evidence": "shadows-v3.pro:5"
+    },
+    {
+      "source": "shadows-v3.pro",
+      "relation": "includes",
+      "target": "src/resources.qrc",
+      "evidence": "shadows-v3.pro:6"
+    },
+    {
+      "source": "src/resources.qrc",
+      "relation": "embeds",
+      "target": "src/Main.qml",
+      "evidence": "src/resources.qrc:2"
+    },
+    {
+      "source": "src/resources.qrc",
+      "relation": "embeds",
+      "target": "src/SpaceView.qml",
+      "evidence": "src/resources.qrc:3"
+    },
+    {
+      "source": "src/resources.qrc",
+      "relation": "embeds",
+      "target": "data/Map.json",
+      "evidence": "src/resources.qrc:4"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "covers",
+      "target": "Workbench",
+      "evidence": "src/Main.qml:602"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "covers",
+      "target": "Ontology Explorer",
+      "evidence": "src/Main.qml:602"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "covers",
+      "target": "Pascal Universe",
+      "evidence": "src/Main.qml:602"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "covers",
+      "target": "Mapped Universe",
+      "evidence": "src/Main.qml:602"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "overlaps",
+      "target": "Calculation Ledger",
+      "evidence": "src/Main.qml:801"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "overlaps",
+      "target": "Prefix & Equivalence",
+      "evidence": "src/Main.qml:1101"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "covers",
+      "target": "DTBR Construction",
+      "evidence": "src/Main.qml:1498"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "overlaps",
+      "target": "Verification",
+      "evidence": "src/Main.qml:452"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "overlaps",
+      "target": "Runtime Telemetry",
+      "evidence": "src/Main.qml:638"
+    },
+    {
+      "source": "src/Main.qml",
+      "relation": "overlaps",
+      "target": "Archive & Sessions",
+      "evidence": "src/Main.qml:805"
+    }
+  ],
+  "missing_dispatch": [],
+  "missing_callers": [],
+  "missing_responses": [],
+  "unreachable": []
+}

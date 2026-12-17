@@ -1,0 +1,197 @@
+// Cell row zero stores next name, last group, last incidence, staged count,
+// invalid stage, event clock. Vertices use row v+1. Group and incidence
+// tables use independent columns. All selectors are zero based externally.
+ratio s0_valid(ratio p){
+ if(p<0){return 0;}if(p==floor(p)){if(p<cell(0,0)){return 1;}}
+ return 0;
+}
+ratio dt_init_limit(ratio seeds,ratio cap){
+ if(cap<seeds){return 0-1;}if(1048575<cap){return 0;}if(cap==floor(cap)){}else{return 0;}
+ if(cell(0,0)==0){}else{return 0;}
+ if(seeds<1){return 0;}if(1048575<seeds){return 0;}
+ if(seeds==floor(seeds)){}else{return 0;}
+ ratio z=writecell(0,0,seeds);z=writecell(0,6,cap);
+ return 1;
+}
+ratio dt_init(ratio seeds){return dt_init_limit(seeds,1048575);}
+ratio dt_size(){return cell(0,0);}
+ratio dt_clock(){return cell(0,5);}
+ratio dt_state(ratio p){
+ if(s0_valid(p)==0){return 0-1;}
+ return cell(p+1,0);
+}
+ratio dt_birth(ratio p){
+ if(s0_valid(p)==0){return 0-1;}
+ return cell(p+1,3);
+}
+ratio dt_opening(ratio p){
+ if(s0_valid(p)==0){return 0-1;}
+ return cell(p+1,4);
+}
+ratio dt_den(ratio p){
+ if(s0_valid(p)==0){return 0;}
+ ratio den=1;ratio q=p+1;
+ while(0<cell(q,1)){den=den*cell(q,2);q=cell(q,1);}
+ return den;
+}
+ratio dt_weight(ratio p){
+ ratio den=dt_den(p);if(den==0){return 0;}return 1/den;
+}
+ratio s0_tick(){return writecell(0,5,cell(0,5)+1);}
+ratio s0_split(ratio p,ratio k){
+ if(dt_state(p)==0){}else{return 0;}
+ ratio n=dt_size();if(cell(0,6)<n+k){return 0-1;}
+ ratio t=s0_tick();ratio z=writecell(p+1,0,k);
+ z=writecell(p+1,4,t);z=writecell(p+1,5,n);
+ ratio i=1;
+ while(i<k+1){
+ z=writecell(n+i,1,p+1);z=writecell(n+i,2,k);z=writecell(n+i,3,t);
+ i=i+1;
+ }
+ z=writecell(0,0,n+k);return 1;
+}
+ratio D(ratio p){return s0_split(p,2);}
+ratio T(ratio p){return s0_split(p,3);}
+// Scratch endpoint set. Invalid submissions poison the pending set.
+ratio dt_add(ratio v){
+ if(dt_state(v)==0){}else{ratio bad=writecell(0,4,1);return 0;}
+ if(cell(v+1,8)==0){
+ ratio i=writecell(0,3,cell(0,3)+1);
+ ratio z=writecell(i,9,v);z=writecell(v+1,8,1);
+ }
+ return 1;
+}
+ratio dt_clear(){
+ ratio i=cell(0,3);ratio z=0;
+ while(0<i){z=writecell(cell(i,9)+1,8,0);i=i-1;}
+ z=writecell(0,3,0);z=writecell(0,4,0);return 1;
+}
+ratio s0_install(ratio p){
+ if(s0_valid(p)==0){return 0;}
+ ratio m=cell(0,3);if(m==0){return 0;}if(cell(0,4)==1){return 0;}
+ ratio i=1;
+ while(i<m+1){if(dt_state(cell(i,9))==0){}else{return 0;}i=i+1;}
+ ratio g=cell(p+1,6);
+ while(0<g){
+ if(cell(g,11)==m){
+ ratio a=0;
+ while(a<m){a=a+1;if(cell(cell(cell(g,12)+a,13)+1,8)==0){a=m+1;}}
+ if(a==m){ratio tick=s0_tick();return 1;}
+ }
+ g=cell(g,10);
+ }
+ g=cell(0,1)+1;ratio start=cell(0,2);
+ if(cell(0,6)<g){return 0-1;}if(cell(0,6)<start+m){return 0-1;}
+ ratio z=writecell(g,10,cell(p+1,6));z=writecell(g,11,m);z=writecell(g,12,start);
+ z=writecell(p+1,6,g);z=writecell(0,1,g);z=writecell(0,2,start+m);
+ i=1;
+ while(i<m+1){
+ ratio v=cell(i,9);z=writecell(start+i,13,v);
+ if(cell(v+1,1)==p+1){}else{z=writecell(v+1,7,cell(v+1,7)+1);}
+ i=i+1;
+ }
+ z=s0_tick();return 1;
+}
+ratio B(ratio p){ratio status=s0_install(p);if(status<0){return status;}ratio z=dt_clear();return status;}
+ratio dt_ready(ratio p){
+ ratio k=dt_state(p);if(k<2){return 0;}
+ ratio i=cell(p+1,5);
+ while(0<k){
+ if(dt_state(i)==0){}else{return 0;}
+ if(0<cell(i+1,7)){return 0;}
+ i=i+1;k=k-1;
+ }
+ return 1;
+}
+ratio s0_return(ratio p){
+ if(dt_ready(p)==0){return 0;}
+ if(cell(0,4)==1){return 0;}
+ ratio k=dt_state(p);ratio start=cell(p+1,5);
+ if(cell(0,3)==k){}else{return 0;}
+ ratio i=1;while(i<k+1){if(cell(start+i,8)==0){return 0;}i=i+1;}
+ ratio g=cell(p+1,6);ratio z=0;
+ while(0<g){
+ i=cell(g,11);
+ while(0<i){
+ ratio row=cell(cell(g,12)+i,13)+1;
+ if(cell(row,1)==p+1){}else{z=writecell(row,7,cell(row,7)-1);}
+ i=i-1;
+ }
+ g=cell(g,10);
+ }
+ while(0<k){z=writecell(start+k,0,1);k=k-1;}
+ z=writecell(p+1,6,0);z=writecell(p+1,0,0);z=writecell(p+1,4,0);
+ z=s0_tick();return 1;
+}
+ratio R(ratio p){ratio status=s0_return(p);ratio z=dt_clear();return status;}
+ratio dt_dump(){
+ print(dt_size());print(dt_clock());
+ ratio p=0;
+ while(p<dt_size()){
+ print(dt_state(p));print(dt_birth(p));print(dt_opening(p));print(dt_den(p));print(dt_ready(p));
+ ratio g=cell(p+1,6);
+ while(0<g){
+ ratio k=cell(g,11);print(k);
+ while(0<k){print(cell(cell(g,12)+k,13));k=k-1;}
+ g=cell(g,10);
+ }
+ print(0);p=p+1;
+ }
+ return 1;
+}
+ratio dt_parent(ratio p){
+ if(s0_valid(p)==0){return 0-2;}
+ return cell(p+1,1)-1;
+}
+ratio dt_factor(ratio p){
+ if(s0_valid(p)==0){return 0-1;}
+ return cell(p+1,2);
+}
+ratio dt_exit(ratio p,ratio position){
+ if(dt_state(p)<2){return 0-1;}
+ if(position<0){return 0-1;}
+ if(position==floor(position)){}else{return 0-1;}
+ if(position<dt_state(p)){return cell(p+1,5)+position;}
+ return 0-1;
+}
+// Opt-in by calling dt_advance. Resolve one grant in deterministic owner order.
+// Active owners with multiple singleton groups still contend at each live target.
+ratio s0_single(ratio p){
+ ratio g=cell(p+1,6);ratio target=0-1;
+ while(0<g){
+ if(cell(g,11)==1){
+ if(0<target+1){return 0-1;}
+ target=cell(cell(g,12)+1,13);
+ }
+ g=cell(g,10);
+ }
+ return target;
+}
+ratio dt_grant(ratio p){
+ if(dt_state(p)<2){return 0-1;}
+ ratio target=s0_single(p);
+ if(dt_state(target)==0){}else{return 0-1;}
+ ratio q=0;
+ while(q<dt_size()){
+ if(q==p){}else{
+ if(1<dt_state(q)){
+ ratio g=cell(q+1,6);
+ while(0<g){
+ if(cell(g,11)==1){if(cell(cell(g,12)+1,13)==target){return 0-1;}}
+ g=cell(g,10);
+ }
+ }
+ }
+ q=q+1;
+ }
+ return target;
+}
+ratio dt_advance(){
+ ratio p=0;
+ while(p<dt_size()){
+ ratio target=dt_grant(p);
+ if(0<target+1){return s0_split(target,dt_state(p));}
+ p=p+1;
+ }
+ return 0;
+}

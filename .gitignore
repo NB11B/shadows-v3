@@ -1,0 +1,12 @@
+/build/
+__pycache__/
+*.pyc
+*.user
+
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.env
+.env.*
+.ruff_cache/

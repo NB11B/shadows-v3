@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Shadows v3
+Comment=Explore exact equations and their Pascal tetrahedron histories
+Exec=shadows-v3
+Icon=shadows-v3
+Terminal=false
+Categories=Education;Math;
+StartupWMClass=shadows-v3

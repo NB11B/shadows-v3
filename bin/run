@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$(readlink -f "$0")")/.." && pwd)
+if [ -z "${SHADOWS_GRAPH:-}" ] && [ -r "$root/../SHADOWS.sqlite3" ]; then
+    export SHADOWS_GRAPH="$root/../SHADOWS.sqlite3"
+fi
+exec "$root/build/shadows-v3" "$@"

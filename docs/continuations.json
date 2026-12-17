@@ -1,0 +1,1614 @@
+{
+  "arccos(cosh(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:1ffa1cca848848ebe445ffae3c316515af575769adcc5669c3a4486d328d96f0:output",
+      "lane": "abstract",
+      "result": "≈ −124999999999/250000000000i (−0.499999999996i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:cb0880655ba62d88e356ad99eab4dd9e9af1dcde22565daa16c689754a9b1617:output",
+      "lane": "geometric",
+      "result": "≈ −20000000001/40000000000i (−0.500000000025i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:23933c87f3995e354fd379d109c4f45c07e97d9940f9e0c7dea0ba9ff8ec98f3:output",
+      "lane": "logarithmic",
+      "result": "≈ −999999999983/2000000000000i (−0.4999999999915i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:332a8858da9e7d6be971442144ff03765191f6af1e1660416db9c0533343a6e7:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ −125000000001/250000000000i (−0.500000000004i)"
+    }
+  ],
+  "arccos(e())": [
+    {
+      "branch": "upper",
+      "id": "local:e3f4ac127f2004018cc7ed624c2105f45b1f9abcc642e7edbae726f4eca876a5:output",
+      "lane": "abstract",
+      "result": "≈ −1657454454153/1000000000000i (−1.657454454153i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:54748dfd790029c50ea59d6546529bef4993ded54aa35c2773bf7babd8721698:output",
+      "lane": "geometric",
+      "result": "≈ −662981781661/400000000000i (−1.6574544541525i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:b21ad8ecc3c7e4ecfd867c182a7713e48a08ae4799bd3810f785380223930286:output",
+      "lane": "logarithmic",
+      "result": "≈ −3314908908329/2000000000000i (−1.6574544541645i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:40a31c698432e7f72c11e482b689eb75defaf885185d2d118b645e860024f0c9:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ −828727227083/500000000000i (−1.657454454166i)"
+    }
+  ],
+  "arccos(exp(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:adc6c12b53efef4be790a9ba4d1bd86cdade36287ebcca90133f493eca5a976d:output",
+      "lane": "abstract",
+      "result": "≈ −2170077003903/2000000000000i (−1.0850385019515i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a861cdbb642094543b64309a1cdc2a47649d3bdc0f340e16bea90258be574d96:output",
+      "lane": "geometric",
+      "result": "≈ −2170077003901/2000000000000i (−1.0850385019505i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a70a832c06605e3a654ec92c1d060f73100dd6180371dbd405567f044dcd5b06:output",
+      "lane": "logarithmic",
+      "result": "≈ −2170077003963/2000000000000i (−1.0850385019815i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:2661cb15c317a5cac17a89c5ba348fd104161468f5b15be99bfc66525e2406b3:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ −67814906371/62500000000i (−1.085038501936i)"
+    }
+  ],
+  "arccos(i())": [
+    {
+      "branch": "principal",
+      "id": "local:ab3496077aeea14cd359314a46b1c7694c13fbe73807f3ba6c87998d859f0ebe:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 − 1762747174083/2000000000000i (1.5707963267945 − 0.8813735870415i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:7699d675a42ca8d6e48d859f1f0d97735eb58733b2728f12b480064c763c5ff2:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 − 1762747174083/2000000000000i (1.5707963267945 − 0.8813735870415i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:051beaf5954bfbce2a0be6f362adb279907742e875b866b439d03483d5455251:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 − 1762747174031/2000000000000i (1.5707963267945 − 0.8813735870155i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:344c5cb192439d3847a46d071813b14ca4d1eaba84f48c18b5a7268cc4b6d658:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 628318530721/400000000000 − 55085849189/62500000000i (1.5707963268025 − 0.881373587024i)"
+    }
+  ],
+  "arccos(neg1())": [
+    {
+      "branch": "acos_endpoint",
+      "id": "local:6f7fc4031f1fb3d186ce70eaa9a27d381ccb63c9eaac466bfaa08ec081b8a1d3:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/1000000000000 (3.141592653589)"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:aa04aa690be612e3aa77b1f2897d3ce39744f11c0db7f9d724b5e29ca0eaff08:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/1000000000000 (3.141592653589)"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:d2b428d03bab9676f46331cd411a9145251d7590fb55448b5a0ca3be69df5a2c:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/1000000000000 (3.141592653589)"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:2e52a8637da58390c0f5c099bed47d28dd30e04a2bbf31aada6b1eca428910e6:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653589/1000000000000 (3.141592653589)"
+    }
+  ],
+  "arccos(one())": [
+    {
+      "branch": "acos_endpoint",
+      "id": "local:74c860905997ad0e8ed07ba1791c419c5206f02d6ad52835e48e915f1c082a54:output",
+      "lane": "abstract",
+      "result": "≈ 0"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:8d83293efb4ac2f9a9817e254db30b9780adb75cc6aae80a7cbefb4b675832ab:output",
+      "lane": "geometric",
+      "result": "≈ 0"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:9f742f676323a859ca7777885d063cdc3ebc63caddf291a77fad9abf8e68df44:output",
+      "lane": "logarithmic",
+      "result": "≈ 0"
+    },
+    {
+      "branch": "acos_endpoint",
+      "id": "local:da94cd24d55a9a18c3c8aecf4d7b68a2b60a3fb5956bff3a0db42c6e0ac0f5ce:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 0"
+    }
+  ],
+  "arccos(pi())": [
+    {
+      "branch": "upper",
+      "id": "local:980f10d23060044a2dfae7c1cc8501d5b9ecbb8298aeff5cee7a9984ddaf2282:output",
+      "lane": "abstract",
+      "result": "≈ −362305254491/200000000000i (−1.811526272455i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:2ad8b9bbe82b5fac3b82492502c5c475f68c1370b7fbf2e87ac37c40343b53d9:output",
+      "lane": "geometric",
+      "result": "≈ −362305254491/200000000000i (−1.811526272455i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:f724b86252b3cb5f5f1e740e278717ec1855135d754b6a043fe85db436f75818:output",
+      "lane": "logarithmic",
+      "result": "≈ −144922101781/80000000000i (−1.8115262722625i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:f5deed08688e321e65d4b253658e46e30f1b32358f4e20b29153ca5433908886:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ −362305254489/200000000000i (−1.811526272445i)"
+    }
+  ],
+  "arccos(two())": [
+    {
+      "branch": "upper",
+      "id": "local:c90d213f75b989659b55bde775fa30e016fa34c21dc6c6967506ab25c8d82d52:output",
+      "lane": "abstract",
+      "result": "≈ −2633915793857/2000000000000i (−1.3169578969285i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a284f0c15b1f360595a0bef716e8cd705dfdabaca4150f84857e3b2348dd6ca9:output",
+      "lane": "geometric",
+      "result": "≈ −2633915793857/2000000000000i (−1.3169578969285i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:112d217255ef9c9d0b23a221a7fd9f533d8534699b2229697a210f00f26a8eef:output",
+      "lane": "logarithmic",
+      "result": "≈ −658478948491/500000000000i (−1.316957896982i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:20d3a08c56e64f6053150cf3b4328dffc2c7c3eba890a7eb350098ab34639af8:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ −131695789697/100000000000i (−1.31695789697i)"
+    }
+  ],
+  "arcosh(arcsin(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:3b788803f9f3f1bcf069b944bca619bff6e76cff75e5cdeec6616ac42ccc5be0:output",
+      "lane": "abstract",
+      "result": "≈ 7/400000000000 + 815781394961/800000000000i (1.75E-11 + 1.01972674370125i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:c96ff1b2231e20eeb5b95bdd2c1b58d3cf9f3c0bc5cd499eddd1e33168e3f866:output",
+      "lane": "geometric",
+      "result": "≈ 1/250000000000 + 815781394953/800000000000i (4E-12 + 1.01972674369125i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:9d66e7b5b82baf9eebfd3f59ae67543b7c7d3d7da017d6f38a011f5b3b688038:output",
+      "lane": "logarithmic",
+      "result": "≈ 3/200000000000 + 4078906974769/4000000000000i (1.5E-11 + 1.01972674369225i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e8d3b91bd877986c8385f5f3d97c7659a816001d5c022fa065ed8c2e948569e7:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -17/1000000000000 + 2039453487329/2000000000000i (-1.7E-11 + 1.0197267436645i)"
+    }
+  ],
+  "arcosh(artanh(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:ba8917ac52dc9691154e830e656b17d0a4c295068a759e0bbbf8d9baead3749f:output",
+      "lane": "abstract",
+      "result": "≈ -1/1000000000000 + 3957050651649/4000000000000i (-1E-12 + 0.98926266291225i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:81a216aa4fb169441b6d7e838b8a0175c9067bff6197d8deeb2809d3c1c0c6bc:output",
+      "lane": "geometric",
+      "result": "≈ 3957050651737/4000000000000i (0.98926266293425i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e9532257b758ba7595c2787580e88099dcc3db0192e476184940ea103312d8a0:output",
+      "lane": "logarithmic",
+      "result": "≈ 9/1000000000000 + 3957050651677/4000000000000i (9E-12 + 0.98926266291925i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:664445109dbe1aa22a1f76de0aa0893d3cfd5d8696f955f1aab7fdb29c649baf:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 1/100000000000 + 1978525325917/2000000000000i (1E-11 + 0.9892626629585i)"
+    }
+  ],
+  "arcosh(cos(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:f8d1437ff6b52ae3400fa0a761050adb912d06971a19763ffcef93d6139e1849:output",
+      "lane": "abstract",
+      "result": "≈ 11/2000000000000 + 400000000009/800000000000i (5.5E-12 + 0.50000000001125i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:2a10554dde410f9601772d8b466edda53358cb219e24dc079ea7f2571c289f97:output",
+      "lane": "geometric",
+      "result": "≈ -1/500000000000 + 1999999999969/4000000000000i (-2E-12 + 0.49999999999225i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:36f3b1b73e66a4c9072706cdab03c5bfd54b020cc82ddc2af2643cd11aa76623:output",
+      "lane": "logarithmic",
+      "result": "≈ -3/1000000000000 + 1999999999973/4000000000000i (-3E-12 + 0.49999999999325i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:82fa7af27354c148336b9cd83287b55b8dd8b7c0b842a86b831b51d1cf9da850:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 249999999967/500000000000i (0.499999999934i)"
+    }
+  ],
+  "arcosh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:1531b0b986825bb71e1f6b6991ccfbf7e55180aa0812571337aa8927a3d94d42:output",
+      "lane": "abstract",
+      "result": "≈ 1762747174029/2000000000000 + 3141592653589/2000000000000i (0.8813735870145 + 1.5707963267945i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:89d73988327a4863c348e6b005eb507286f4f11cc058214a285763fba5f48050:output",
+      "lane": "geometric",
+      "result": "≈ 352549434801/400000000000 + 3141592653589/2000000000000i (0.8813735870025 + 1.5707963267945i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:4810d7c58536cabc7f673ba025213b0c64b9802061d6d0919663f933bc5089fa:output",
+      "lane": "logarithmic",
+      "result": "≈ 1762747174031/2000000000000 + 3141592653589/2000000000000i (0.8813735870155 + 1.5707963267945i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:12f8ecb7aa216aa0604879a3e3a83caf44faedb34655ba0d254a0a9f0d965af9:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 881373587001/1000000000000 + 3141592653517/2000000000000i (0.881373587001 + 1.5707963267585i)"
+    }
+  ],
+  "arcosh(minus(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:bdb41091d650c094e8cd12cb26811504eb751b9d11377b72d8944694e0a252b6:output",
+      "lane": "abstract",
+      "result": "≈ -13/1000000000000 + 8377580409599/4000000000000i (-1.3E-11 + 2.09439510239975i)"
+    },
+    {
+      "branch": "reflect_acosh",
+      "id": "local:10bed38f80ce5c51f655c0fba4dd7773ef93962e05d15b9542d57b865bb579e8:output",
+      "lane": "geometric",
+      "result": "≈ 1/200000000000 + 1675516081923/800000000000i (5E-12 + 2.09439510240375i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:321e28bd65582d3765bab75046625157d4f596ada1793a1b8a0666cfcf4b1d0e:output",
+      "lane": "logarithmic",
+      "result": "≈ -9/1000000000000 + 8377580409583/4000000000000i (-9E-12 + 2.09439510239575i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:1e51049d58ffc8d77783a79e99c139f787e53df4c4f82860dad38b23c2556598:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -1/40000000000 + 4188790204753/2000000000000i (-2.5E-11 + 2.0943951023765i)"
+    }
+  ],
+  "arcosh(neg1())": [
+    {
+      "branch": "upper",
+      "id": "local:2aa6c0bdfde0dace24a282ac64131fb04c40d5d18a7aee2520a70345fb0bc3b9:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/1000000000000i (3.141592653589i)"
+    },
+    {
+      "branch": "reflect_acosh",
+      "id": "local:caaf4373730af793b7ef78550b0e38031322c42c721908a99967afbee7c02040:output",
+      "lane": "geometric",
+      "result": "≈ 37/2000000000000 + 3141592653589/1000000000000i (1.85E-11 + 3.141592653589i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:23f6a5c40f2a441cb3f3f1bba103c1cbdcd1757b6edd41f7b82eda3bc26137e3:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/1000000000000i (3.141592653589i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:51c77d3edfb2b3933b236a51518184f1feedf955dc83bc4241aeafd294bd78f8:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -73/1000000000000 + 3141592653589/1000000000000i (-7.3E-11 + 3.141592653589i)"
+    }
+  ],
+  "arcosh(sigma(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:a9106dd201f29c475a447502ef65bd2f1b48f37bbe335622463246a0cbc0b7e1:output",
+      "lane": "abstract",
+      "result": "≈ -19/2000000000000 + 3595660923561/4000000000000i (-9.5E-12 + 0.89891523089025i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a0db1edccd7b6753af6d4be213c40491a68d76ed6d881379a9a3a2ee79338913:output",
+      "lane": "geometric",
+      "result": "≈ 1/250000000000 + 719132184713/800000000000i (4E-12 + 0.89891523089125i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:54a1b0fe05d302af94319c4404e7dcb93683d5f0dfceddcad4c58177f5020a06:output",
+      "lane": "logarithmic",
+      "result": "≈ -1/2000000000000 + 719132184717/800000000000i (-5E-13 + 0.89891523089625i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:99bda0d2163cba10144877c38b2c7d43b2eeaabb1d79e0feb8d4c3d2f5c5a823:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 7/1000000000000 + 449457615033/500000000000i (7E-12 + 0.898915230066i)"
+    }
+  ],
+  "arcosh(sin(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:d21551fd69c370c0fe0270be641b0df4e6a5c56979af049c4f84b6e7ca3410d1:output",
+      "lane": "abstract",
+      "result": "≈ 29/2000000000000 + 4283185307213/4000000000000i (1.45E-11 + 1.07079632680325i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:4c2f1c1c71d69b819c3e3e28ea0f46205fb9d5954f947d5dd6050b0be18e95dc:output",
+      "lane": "geometric",
+      "result": "≈ -9/2000000000000 + 4283185307201/4000000000000i (-4.5E-12 + 1.07079632680025i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e949d7d27fa7421652b8073eb1ef25fbed46b3cf2dbfb0e5d07c1ff573bf0a1e:output",
+      "lane": "logarithmic",
+      "result": "≈ -3/2000000000000 + 4283185307177/4000000000000i (-1.5E-12 + 1.07079632679425i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:0f6ca1fd430715219a6177738597b4f74e045a52a6562be9980ad1000abd06e7:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 7/1000000000000 + 2141592653661/2000000000000i (7E-12 + 1.0707963268305i)"
+    }
+  ],
+  "arcosh(tanh(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:f8862a70accf0cbb0ad9e092ec4d98ce5a1340db150d5c71501f3ef4e1190549:output",
+      "lane": "abstract",
+      "result": "≈ -9/2000000000000 + 4361660990641/4000000000000i (-4.5E-12 + 1.09041524766025i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:56ae33e2a1794bc7c0511f451724a67d1cf62f45489c23f97447ca019da512c5:output",
+      "lane": "geometric",
+      "result": "≈ 4361660990749/4000000000000i (1.09041524768725i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a3e528b1f8023f0aa4b10f7b03237df4554eb59ee8b569680c15a5dbde173a6d:output",
+      "lane": "logarithmic",
+      "result": "≈ 21/2000000000000 + 4361660990669/4000000000000i (1.05E-11 + 1.09041524766725i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:9e2ff876063f71d108494cdb1de3b5d4741d95ee75144c3abf961dc808778826:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 1/500000000000 + 2180830495257/2000000000000i (2E-12 + 1.0904152476285i)"
+    }
+  ],
+  "arcsin(cosh(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:debe81ba89a6cbf5030ecb3312542230cb8bd1578606f9aec8b652e46c51cd7d:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 + 124999999999/250000000000i (1.5707963267945 + 0.499999999996i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:c274944b67e40082368ba9237518363fd6ae0e10b303b03be893410ba578e1e5:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 + 500000000023/1000000000000i (1.5707963267945 + 0.500000000023i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:0c2b2c40d1fa6679525121fdce8da002adee3776df4c5f6a291d268e3dbc3f28:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 + 124999999999/250000000000i (1.5707963267945 + 0.499999999996i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:78e20d79feeafb0b343e2ba0808379dfe9b13fa55dffab380e0f984dcf06103e:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653593/2000000000000 + 499999999987/1000000000000i (1.5707963267965 + 0.499999999987i)"
+    }
+  ],
+  "arcsin(e())": [
+    {
+      "branch": "upper",
+      "id": "local:8102b5c78188d91867ad576a55495e9b70d78f82c20375917ffc86ed3a227d61:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 + 1657454454153/1000000000000i (1.5707963267945 + 1.657454454153i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:f2267e59bd1bd5570d52d95b77995314e672c55340f42163101f02cf1c52c72a:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 + 1325963563323/800000000000i (1.5707963267945 + 1.65745445415375i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:0808170969d6924379c6d8188eb16b7b508834ff89c99172d1de35999fe39fd0:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 + 1657454454153/1000000000000i (1.5707963267945 + 1.657454454153i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e142b6932f936720199671cd001c216ad48873757dfb7615c2503264d04a4df3:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653537/2000000000000 + 165745445417/100000000000i (1.5707963267685 + 1.65745445417i)"
+    }
+  ],
+  "arcsin(exp(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:7c6f99a698537705c80884f7188f4c3d4bfc8adfc23380d122262f6b188a0b97:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 + 2170077003903/2000000000000i (1.5707963267945 + 1.0850385019515i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:d3db4420e6232921f19e174a0d1ebc91c4b55e2d256e8e35b52e91bdce769c8a:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 + 2170077003929/2000000000000i (1.5707963267945 + 1.0850385019645i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e05dccd8c6b5519d90ff3660f5e6c8e1e8f091c5adf8b0797523cd89bbb12f99:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 + 2170077003903/2000000000000i (1.5707963267945 + 1.0850385019515i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:bbdfe766962713abcc79e4c3e23c265fe6d3858fc3bc3e7fae6839335ccac3ad:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 628318530713/400000000000 + 1085038501967/1000000000000i (1.5707963267825 + 1.085038501967i)"
+    }
+  ],
+  "arcsin(i())": [
+    {
+      "branch": "principal",
+      "id": "local:36f8177d674c88357d7e4e2ed5bddb027b35a4a336e18ff5ca3c3e4c407bf802:output",
+      "lane": "abstract",
+      "result": "≈ 1762747174083/2000000000000i (0.8813735870415i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:23e521571464bd7ef02bf51449470d5576386d3547cecb48e3896ed13ec56afe:output",
+      "lane": "geometric",
+      "result": "≈ 1762747174057/2000000000000i (0.8813735870285i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b763a112ca1a6052fdbd7a3e8832eef3270262b1e0b064a738764405b301517d:output",
+      "lane": "logarithmic",
+      "result": "≈ 1762747174083/2000000000000i (0.8813735870415i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:2574ca0916705c694905926ade7db2f32b871d15d28a05868ab8d3cef8b16856:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 220343396757/250000000000i (0.881373587028i)"
+    }
+  ],
+  "arcsin(neg1())": [
+    {
+      "branch": "upper",
+      "id": "local:7559cb51fe94cc136856a25b4efca4e3777e37c425909dfb9b71a22c5654778e:output",
+      "lane": "abstract",
+      "result": "≈ -3141592653589/2000000000000 (-1.5707963267945)"
+    },
+    {
+      "branch": "endpoint",
+      "id": "local:8757ca07419ff79b0b6ca1d2b19d938d0eda443c0bf82cb8a765d37322abe0c6:output",
+      "lane": "geometric",
+      "result": "≈ -3141592653589/2000000000000 (-1.5707963267945)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:5cf8b27078e3c5323d10282b90d0c704d52ee3e39f3199ba7652137dac4801a1:output",
+      "lane": "logarithmic",
+      "result": "≈ -3141592653589/2000000000000 (-1.5707963267945)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:bd7e450c45df1419a717441c551e8819d4a41631dfa2e3c81d3d98a529ccef3d:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -25132741229/16000000000 + 1/250000000000i (-1.5707963268125 + 4E-12i)"
+    }
+  ],
+  "arcsin(one())": [
+    {
+      "branch": "upper",
+      "id": "local:541468d273f8c052ab3cee7a8dfee30d2b55228d447152a11a784b33a384769c:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 (1.5707963267945)"
+    },
+    {
+      "branch": "endpoint",
+      "id": "local:4c54dc6a33a4ed685f8a99bf05ed8f88066a605bc605388c4f75aeb4bc3ab457:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 (1.5707963267945)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:8505efe799b750a5c711c0db379957a5c288cb7bfa1d1584849904d02b244793:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 (1.5707963267945)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:eb2e45a0a860f0293bee0d80a8942dbb826ded84067eae11b5127f9a8e6824d0:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 25132741229/16000000000 + 1/250000000000i (1.5707963268125 + 4E-12i)"
+    }
+  ],
+  "arcsin(pi())": [
+    {
+      "branch": "upper",
+      "id": "local:99e6a5d2ee18686dc6bacf04ed929002923d21fbaca3396f3dda1f61193964ff:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 + 362305254491/200000000000i (1.5707963267945 + 1.811526272455i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:79803efeabe128ee60a14195322b7a486eea0f12374378b288b56c623a844b98:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 + 3623052544717/2000000000000i (1.5707963267945 + 1.8115262723585i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:6a2e1a832e533db2365fc88eae2e024eb9f57b7d02c1e2f9d6093d21e781bbf9:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 + 362305254491/200000000000i (1.5707963267945 + 1.811526272455i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:e70be4fed9c9a3c531c43f3d86c86ce42d9af37d6b5a55ba7567c31609271e23:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653597/2000000000000 + 226440784059/125000000000i (1.5707963267985 + 1.811526272472i)"
+    }
+  ],
+  "arcsin(two())": [
+    {
+      "branch": "upper",
+      "id": "local:757a2e92dece3260799a6bb2c007dd2b5f91f265604924f4c6a4c82911d60383:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000 + 2633915793857/2000000000000i (1.5707963267945 + 1.3169578969285i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:aabad7f6b080907161e36f413f02cd443e898fb8387426eb6f30854c3fa8d21a:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000 + 5267831587821/4000000000000i (1.5707963267945 + 1.31695789695525i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:775779f95cf4f3f54a6c29de58b1ad3f708f75f0e45153c0844dd67bd874881a:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000 + 2633915793857/2000000000000i (1.5707963267945 + 1.3169578969285i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:735db97b9701789b7cd32f5d92e97acb67e9f56fa7191222497743b7182c22d0:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653629/2000000000000 + 1316957896899/1000000000000i (1.5707963268145 + 1.316957896899i)"
+    }
+  ],
+  "arctan(i())": [
+    {
+      "branch": "pole",
+      "id": "local:c7e194617dfb6c2d60d261c1b01b4289527d105ac51dfa41915ed06ff5651332:output",
+      "lane": "abstract",
+      "result": "Undefined · singular at ±i"
+    },
+    {
+      "branch": "pole",
+      "id": "local:31350c8b76bac7a0e8aca9cf30e1a6860ed8d901925cbb503746c2bae73b7887:output",
+      "lane": "geometric",
+      "result": "Undefined · singular at ±i"
+    },
+    {
+      "branch": "pole",
+      "id": "local:9e4c3e24e22f6834a5aad56e603a955e56ff0da92c832a0720c3c5612dd169f3:output",
+      "lane": "logarithmic",
+      "result": "Undefined · singular at ±i"
+    },
+    {
+      "branch": "pole",
+      "id": "local:5d6afce755655214555c6b83a8e7e7189bfce8c4922157b00e2a531f2ba4269f:output",
+      "lane": "recursive_or_fractal",
+      "result": "Undefined · singular at ±i"
+    }
+  ],
+  "arsinh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:62e8b78cd03c1569104863f6a82d99ab704e727ce00f2756272c0f92079b28d5:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/2000000000000i (1.5707963267945i)"
+    },
+    {
+      "branch": "asinh_endpoint",
+      "id": "local:330bcaac8ea688520d41ca7dddd4604ffe107ab2d6419567de8a378ada116647:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/2000000000000i (1.5707963267945i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:436e3db2a106e382003e5391f5336bca5ede452121343bd991570350d3323358:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/2000000000000i (1.5707963267945i)"
+    },
+    {
+      "branch": "asinh_endpoint",
+      "id": "local:3d80011bcc9976630a82a8dbb4f6bb6bbd4a575d0b8ecf1392519cf53cca6eac:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 3141592653589/2000000000000i (1.5707963267945i)"
+    }
+  ],
+  "artanh(cosh(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:044efe25f8fbb402eeace94cb322a739360630e1f066fe247a815c6af3749934:output",
+      "lane": "abstract",
+      "result": "≈ 2813658227497/2000000000000 + 3141592653589/2000000000000i (1.4068291137485 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:f49aecc8daf1d7dab0499b3fa076cf61a79e5226e22c200bf8d2d0d73968ea74:output",
+      "lane": "geometric",
+      "result": "≈ 2813658227499/2000000000000 + 3141592653589/2000000000000i (1.4068291137495 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:a452f6134100be3673ab5dc04fad8b14b35efd2d1c731387ebd421164780aa0d:output",
+      "lane": "logarithmic",
+      "result": "≈ 5627316454993/4000000000000 + 3141592653589/2000000000000i (1.40682911374825 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:c9d901e08f35da3f1ed77939e78210a431acf5c5d89c8417a41f6063a130141f:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 2813658227517/2000000000000 + 3141592653593/2000000000000i (1.4068291137585 + 1.5707963267965i)"
+    }
+  ],
+  "artanh(e())": [
+    {
+      "branch": "upper",
+      "id": "local:ca58acd51b36cafb7aa363fbbbb33073f1e671398d1cd6295847aa5498b529c4:output",
+      "lane": "abstract",
+      "result": "≈ 1543873665811/4000000000000 + 3141592653589/2000000000000i (0.38596841645275 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:c3034679c3cb81d362de44cdb841c21bde88380260c8965c4dfdd88e9b23ac31:output",
+      "lane": "geometric",
+      "result": "≈ 7719368329/20000000000 + 3141592653589/2000000000000i (0.38596841645 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:d5b72706743f46bcd32ea86b21e00aedeee42f1d80ecb6c924116c0ebe2ad25e:output",
+      "lane": "logarithmic",
+      "result": "≈ 154387366581/400000000000 + 3141592653589/2000000000000i (0.3859684164525 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:264a41d1b7bd51ef8fb9199b5a2bc9553f727553fa4d3610810540491510af0e:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 154387366581/400000000000 + 3141592653587/2000000000000i (0.3859684164525 + 1.5707963267935i)"
+    }
+  ],
+  "artanh(exp(0.5))": [
+    {
+      "branch": "upper",
+      "id": "local:92df9d387466c183df8f65f1c4c93c487b05bfedc68f39b645a257717b7de965:output",
+      "lane": "abstract",
+      "result": "≈ 1406829113747/2000000000000 + 3141592653589/2000000000000i (0.7034145568735 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:eced0e8d15ac5e6013b55cdd6bb8a6f585cb1086e8f9b1cd75c9727a3b82f461:output",
+      "lane": "geometric",
+      "result": "≈ 1406829113689/2000000000000 + 3141592653589/2000000000000i (0.7034145568445 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:977dcd31539d5b8a2910f659aa7acc37209bb8dfc4fffa40fd88b3114eb0c1e2:output",
+      "lane": "logarithmic",
+      "result": "≈ 1406829113747/2000000000000 + 3141592653589/2000000000000i (0.7034145568735 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:bc905a9fe6cf668bdac8f7b2d8893f773401129723c733788301f3cdda5c7d76:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 70341455687/100000000000 + 3141592653577/2000000000000i (0.70341455687 + 1.5707963267885i)"
+    }
+  ],
+  "artanh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:9c60976cc4cf72aa39304414306d954354f5e1f9449bdb81751db36c98df3f46:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/4000000000000i (0.78539816339725i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:ccc31151801f0838093caaeeca8577fecb9df51d1b025ec6252c2eb923a741a0:output",
+      "lane": "geometric",
+      "result": "≈ -1/500000000000 + 25132741229/32000000000i (-2E-12 + 0.78539816340625i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:254c70324f488e0821ccfab4a512b4e2db09c420ab1453e456b0e6e77761f90f:output",
+      "lane": "logarithmic",
+      "result": "≈ 3141592653589/4000000000000i (0.78539816339725i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:2ccf597f1601bda726d71de8e189cac15fe74f2129e447c8ce11b0efe83958b8:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 39269908169/50000000000i (0.78539816338i)"
+    }
+  ],
+  "artanh(neg1())": [
+    {
+      "branch": "pole",
+      "id": "local:c77569f533740e3d77fe1f9161c4462ffd61d0f1d2e50a6493aa8c0b2d8208ed:output",
+      "lane": "abstract",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:acfed08880b7b15faf68ab98bdd73f4b1d3d7fde0abdd7ba2dc3e771a8f5ad10:output",
+      "lane": "geometric",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:aa91d477e0b998f3c234df525dbdcb3a7b39d5d983771c25047fdba260d33b54:output",
+      "lane": "logarithmic",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:67cc8cc5124d6b94e67d8d8a6ba732a1549ffd2bdeb7b6ae5b86e8862d1ce4e1:output",
+      "lane": "recursive_or_fractal",
+      "result": "Undefined · singular at ±1"
+    }
+  ],
+  "artanh(one())": [
+    {
+      "branch": "pole",
+      "id": "local:7d4af654d22baa960ec550546b0102b286ec2f8d4ef2e3c50cf8ce63136c49c9:output",
+      "lane": "abstract",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:edd69c4415a36b4185dd67d9bb1fed0a8b945d1415edfd3992993a26d64f3f2a:output",
+      "lane": "geometric",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:c720e05ace79c0178815ce4f66ebefbd950e89206b9b60ba7f4f5b3f257e9bf6:output",
+      "lane": "logarithmic",
+      "result": "Undefined · singular at ±1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:7070883851e3d7022b455cab567d69a5d3916967f56b92e6d5c96e63a908adad:output",
+      "lane": "recursive_or_fractal",
+      "result": "Undefined · singular at ±1"
+    }
+  ],
+  "artanh(pi())": [
+    {
+      "branch": "upper",
+      "id": "local:4dcad65754f73a02fc2ffb4fcc35ba8605fa24c91fe5e3ba3ab7d0d4570b3030:output",
+      "lane": "abstract",
+      "result": "≈ 1319061259827/4000000000000 + 3141592653589/2000000000000i (0.32976531495675 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:258eb2700e1cb6eb52f2d179b37f13825d3606f2dc8b499416bde6f934a76adc:output",
+      "lane": "geometric",
+      "result": "≈ 659530629967/2000000000000 + 3141592653589/2000000000000i (0.3297653149835 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:58cfa21a4992fbe08814741407808648dc94d1c25355cc367be08f1b1b2c542f:output",
+      "lane": "logarithmic",
+      "result": "≈ 1319061259827/4000000000000 + 3141592653589/2000000000000i (0.32976531495675 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:dd4dc39f7b456ecdc5be27d49b2ea45fc3389c0d8772e0a86735880ee6ecce30:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 4122066437/12500000000 + 3141592653609/2000000000000i (0.32976531496 + 1.5707963268045i)"
+    }
+  ],
+  "artanh(two())": [
+    {
+      "branch": "upper",
+      "id": "local:662a1c758de85d51d75cfd38a88ec88f641118315699560d7544aae56cb8836b:output",
+      "lane": "abstract",
+      "result": "≈ 439444915467/800000000000 + 3141592653589/2000000000000i (0.54930614433375 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:2ebd668f888123da196845bf8516a0c495ad685fb5c8336e2773d762d967d4d9:output",
+      "lane": "geometric",
+      "result": "≈ 274653072157/500000000000 + 3141592653589/2000000000000i (0.549306144314 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:00d6c8058a8db11897199879ef749f288d6069d829bee62ddc6e1f4239851101:output",
+      "lane": "logarithmic",
+      "result": "≈ 439444915467/800000000000 + 3141592653589/2000000000000i (0.54930614433375 + 1.5707963267945i)"
+    },
+    {
+      "branch": "upper",
+      "id": "local:c484f1df4c4271867529a8f4387bbb655047e69984470b777695f8b782e783e6:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 1098612288659/2000000000000 + 3141592653573/2000000000000i (0.5493061443295 + 1.5707963267865i)"
+    }
+  ],
+  "cos(i())": [
+    {
+      "branch": "principal",
+      "id": "local:222e54187c4b8e74910f9a2b7ff6771ce352400f293a9d8f66cb89437ed53ea9:output",
+      "lane": "abstract",
+      "result": "≈ 308616126963/200000000000 (1.543080634815)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:33b646071d1d487212be7b7aadbd0ddf1269d2d839913af0fc28fbcd81a97a79:output",
+      "lane": "geometric",
+      "result": "≈ 3086161269627281718171541/2000000000000000000000000 (1.54308063481364)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e49cac548e0a287ffaa1027ae39a0b4bf62c7578de2cbb7ed808616c59c2e2bf:output",
+      "lane": "logarithmic",
+      "result": "≈ 308616126963/200000000000 (1.543080634815)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:9a72b7c5b87cbd04d32bb176f1f00f3bf191de3bdd4f9b436282eb3a6d590f69:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 192885079351690780655609/125000000000000000000000 (1.54308063481353)"
+    }
+  ],
+  "cosh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:7ec67ab548c856b0d7907fe1595bd1f8e3cb681c0a22ea9f8889190299e02873:output",
+      "lane": "abstract",
+      "result": "≈ 135075576467/250000000000 − 1/2000000000000i (0.540302305868 − 5E-13i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1f494e0fbb36bbc51bafe0bee3fedbc4e3d7c66d83690aca052fe4f20089af39:output",
+      "lane": "geometric",
+      "result": "≈ 522548326363548938726576121655873563516215827381785603371152536930021/967140655691703339764940800000000000000000000000000000000000000000000 (0.540302305862450)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:0c4995b18df2c727f8865b6b13050bf6337b1bb84869521dd408d6d7d6a39c6b:output",
+      "lane": "logarithmic",
+      "result": "≈ 135075576467/250000000000 − 1/2000000000000i (0.540302305868 − 5E-13i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:73e636fdd9a46f49c8337a2d58b9741cbf978fbeb787939f8931373ac04c54a8:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 1080604611733662721488399/2000000000000000000000000 − 87758256189/50000000000000000000000i (0.540302305866831 − 1.75516512378E-12i)"
+    }
+  ],
+  "cosh(minus(0.5))": [
+    {
+      "branch": "principal",
+      "id": "local:b0b75400b4bfe12b26a13943fa4b09ff009033077ea06b91ca2c1d60719c7b86:output",
+      "lane": "abstract",
+      "result": "≈ 563812982603/500000000000 (1.127625965206)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:77c4f5ce17109dfae8a511d34008f2b520a52de3831769cc9de5effdf01952ac:output",
+      "lane": "geometric",
+      "result": "≈ 2662531531688008075383368189056993535036496314048102274631008140191809/2361183241434822606848000000000000000000000000000000000000000000000000 (1.12762596522160)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:066e958fcc63038091e17993c7d7007370edd22e89956938a94f555c6e1a4bc7:output",
+      "lane": "logarithmic",
+      "result": "≈ 2255251930411/2000000000000 (1.1276259652055)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5678f24372f39fa8e755db54de4b2bd4e620835c499ac52dfe9d984b64548fe6:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 563812982602008029814641/500000000000000000000000 (1.12762596520402)"
+    }
+  ],
+  "cosh(neg1())": [
+    {
+      "branch": "principal",
+      "id": "local:a698bbfec78633c837023f11011717e47127f924c312f921338f7eaa7a241d55:output",
+      "lane": "abstract",
+      "result": "≈ 308616126963/200000000000 (1.543080634815)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:02515089dca39b808be67f6685ea63c3974e01c9fd0fdc3d7e3abdc233bf2fb1:output",
+      "lane": "geometric",
+      "result": "≈ 227718508448318215154372021729560847906751507142000536566293203755079/147573952589676412928000000000000000000000000000000000000000000000000 (1.54308063484266)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b3fb974b69ee40a8de0a8e1ead1219db3130cefddd337cad7314ceb3fc9a0355:output",
+      "lane": "logarithmic",
+      "result": "≈ 308616126963/200000000000 (1.543080634815)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:aee6ab328ba22468750dc409fd22a0a88ed27e6c47d1967859092a20a2fa84a2:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 192885079351690780655609/125000000000000000000000 (1.54308063481353)"
+    }
+  ],
+  "hypot(0.5, i())": [
+    {
+      "branch": "principal",
+      "id": "local:b650990d0f275271380e5cdaf542bcd2e2ef55c9acbf47d67c486acaf25bedab:output",
+      "lane": "abstract",
+      "result": "≈ 523480235532529828887951/604462909807314587353088i (0.866025403774402i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:554cd955b86255514eb84d9edeed3758b13de3e5d85a74adf721ab773b3750fe:output",
+      "lane": "geometric",
+      "result": "≈ 523480235532529828887951/604462909807314587353088i (0.866025403774402i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:51d850953970546b3ac8d39da4ba7972566eaa210ca34882963847ae8ca43711:output",
+      "lane": "logarithmic",
+      "result": "≈ 108253175472891746824527/125000000000000000000000i (0.866025403783134i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:781ebf08c1c30baf1ece7399f25acb7ec384b973203209c34b837875183963bc:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 4187841884240507926410325/4835703278458516698824704i (0.866025403770322i)"
+    }
+  ],
+  "hypot(i(), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:50a8861a34e31a998624676eb5b955c4018000138beee65782f6623b9c1241bb:output",
+      "lane": "abstract",
+      "result": "≈ 6397034144474481316589715/9671406556917033397649408i (0.661437827768629i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:a4605b81ed7de16dbe667af396de8cfb3dd33eedd54bdc3dd5dbd291ad166b90:output",
+      "lane": "geometric",
+      "result": "≈ 6397034144474481316589715/9671406556917033397649408i (0.661437827768629i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5f13bb47747879970cdb5330e05010ed9caf36fe52bf0c6b95a08b7062b551d6:output",
+      "lane": "logarithmic",
+      "result": "≈ 330718913882669281086117/500000000000000000000000i (0.661437827765339i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:757a065f30783736e46acab6cdefc64d9cedda81eaa6f312dd26704624aee363:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 51176273155473037714546765/77371252455336267181195264i (0.661437827764457i)"
+    }
+  ],
+  "ln(minus(0.5))": [
+    {
+      "branch": "principal",
+      "id": "local:e5716bb992e3f44013f6427c3c75797502c8032b48349d1f1e313fdcc04944e2:output",
+      "lane": "abstract",
+      "result": "≈ -8664339757/12500000000 + 3141592653589/1000000000000i (-0.69314718056 + 3.141592653589i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5d7d6c391d8cfd0bb62bb0900c2259f457f85414f9d8ac42cd20407aaeb4f178:output",
+      "lane": "geometric",
+      "result": "≈ -8664339757/12500000000 + 3141592653589/1000000000000i (-0.69314718056 + 3.141592653589i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1f11e47f1520283e42bf479f169c98a616c9d8b26692cf3a5e50c4f187f4bbc4:output",
+      "lane": "logarithmic",
+      "result": "≈ -1386294361124/1999999999999 + 6283185307178/1999999999999i (-0.693147180562347 + 3.14159265359057i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e7b8ab18a5d41f8982e38d9d3c630217646c761d7eabb28f510a339cbdd5858b:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -346573590287/500000000000 + 3141592653589/1000000000000i (-0.693147180574 + 3.141592653589i)"
+    }
+  ],
+  "ln(neg1())": [
+    {
+      "branch": "principal",
+      "id": "local:85fea343ea54e329b834b19c97f7270f6d2f95df0a7d06eae1dfdccf8dcfe71c:output",
+      "lane": "abstract",
+      "result": "≈ 3141592653589/1000000000000i (3.141592653589i)"
+    },
+    {
+      "branch": "minus_one_log",
+      "id": "local:4bd410b20c83a5c7a04ab706685e148ce27ace1c033088221fd173220047d081:output",
+      "lane": "geometric",
+      "result": "≈ 3141592653589/1000000000000i (3.141592653589i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:09799c867381bdde06f7716f1faf9821ce8f9ba1f682a62cc595fe86b615670b:output",
+      "lane": "logarithmic",
+      "result": "≈ 6283185307178/1999999999999i (3.14159265359057i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:422d50196a21bce977fce658dd5f99209b5049450b22f1cc2940e3d556d19c38:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -37/1000000000000 + 3141592653589/1000000000000i (-3.7E-11 + 3.141592653589i)"
+    }
+  ],
+  "log(0.5, i())": [
+    {
+      "branch": "principal",
+      "id": "local:3a29599582917f95b8ae15899097ddde1d262aad8e929286d98015261b5b191d:output",
+      "lane": "abstract",
+      "result": "≈ −3141592653589/1386294361120i (−2.26618007091285i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:c7913e82df12505e0a31e222a449b9f6d50c20c16a6e427cce32856fe9542931:output",
+      "lane": "geometric",
+      "result": "≈ −3141592653589/1386294361120i (−2.26618007091285i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5206d981fc0c1bdec0947699fa169638a0808fd6cbb486f310635a4cc5dbf654:output",
+      "lane": "logarithmic",
+      "result": "≈ −3141592653589/1386294361120i (−2.26618007091285i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:7ae78affdd3d3fe67df53806064567058347e0600273bf96f220312861b73dfe:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 5/138629436112 − 3141592653589/1386294361120i (3.60673760222212E-11 − 2.26618007091285i)"
+    }
+  ],
+  "log(0.5, minus(0.5))": [
+    {
+      "branch": "principal",
+      "id": "local:1c9fac99571cbb76ca26cd6e183b54a43e4be381845a078eb8309b44e06dc016:output",
+      "lane": "abstract",
+      "result": "≈ 1 − 3141592653589/693147180560i (1 − 4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:44bab86c1b5ef7146e4fd86c2758931fb4b6a4b06e389b8a7a487bd5f6de375e:output",
+      "lane": "geometric",
+      "result": "≈ 1 − 3141592653589/693147180560i (1 − 4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:f9097015abe603f8c95cec439a60937ca622f60eb4d642860a52f560ee249657:output",
+      "lane": "logarithmic",
+      "result": "≈ 346573590281/346573590280 − 3141592653589/693147180560i (1.00000000000289 − 4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b71f51c72b6c683809e3b546a558a5d6f1d62adddea9c442f169a556f9babf63:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 346573590287/346573590280 − 3141592653589/693147180560i (1.00000000002020 − 4.53236014182569i)"
+    }
+  ],
+  "log(0.5, neg1())": [
+    {
+      "branch": "principal",
+      "id": "local:10bfd8fb0f4d3283815d8cd677567dd5ebb67523c67c42980c9f5c26c2740401:output",
+      "lane": "abstract",
+      "result": "≈ −3141592653589/693147180560i (−4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:a2d6e5fe81b692a905e4f292ce5711f161002d71749925fec44575068d40b4ad:output",
+      "lane": "geometric",
+      "result": "≈ −3141592653589/693147180560i (−4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:4e9ff6b0a2f8bdcdc6419427ee02cc2a4f0a5da626d53892843cb2df89877543:output",
+      "lane": "logarithmic",
+      "result": "≈ −3141592653589/693147180560i (−4.53236014182569i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b2c3335c118c28379b54ae8e14b8637c2492c310608654a7982b7b85740256db:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 37/693147180560 − 3141592653589/693147180560i (5.33797165128874E-11 − 4.53236014182569i)"
+    }
+  ],
+  "log(i(), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:4e62c78b2ca3b81aecdbc927f90759821196002d375316ca148fc55dbedd05a0:output",
+      "lane": "abstract",
+      "result": "≈ 575364144904/3141592653589i (0.183144095478673i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e814d1938c77eb705da23656d85404d21b75793017513b472446a1f3c8f1e73e:output",
+      "lane": "geometric",
+      "result": "≈ 575364144904/3141592653589i (0.183144095478673i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:628f6a3c3fb37c99698ce323d407fc64d59fd37f63e2b7f5cc42b9e1bccc83f9:output",
+      "lane": "logarithmic",
+      "result": "≈ 575364144904/3141592653589i (0.183144095478673i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:bb38cf29663021af7e57af67fa0cf6e7f90ff59730c1f41473a9e82fe0cb49ed:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 575364144950/3141592653589i (0.183144095493315i)"
+    }
+  ],
+  "log(minus(0.5), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:210359e303b1d4635a608ada9a1e9b45a835217aa0eb7a46448b7deef262d0cc:output",
+      "lane": "abstract",
+      "result": "≈ 199406017417761445933120/10350057415002651796494521 + 903779885384461635830228/10350057415002651796494521i (0.0192661750000264 + 0.0873212436555580i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:7f253764660b76be98b4623598d83ef5f2647ce06fb19255925562393fbd113f:output",
+      "lane": "geometric",
+      "result": "≈ 199406017417761445933120/10350057415002651796494521 + 903779885384461635830228/10350057415002651796494521i (0.0192661750000264 + 0.0873212436555580i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:d95d7ad6ffa019e33ac4b392d03d6e0cab6868f559f779155c26831ec258d037:output",
+      "lane": "logarithmic",
+      "result": "≈ 199406017418336810078024/10350057415005424385216765 + 903779885384461635830228/10350057415005424385216765i (0.0192661750000768 + 0.0873212436555346i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b289278b6c76e6267f1edebc4a0237b03050653c6f51ff0d5833c09b18228f96:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 199406017433703831086000/10350057415002651796494521 + 903779885456718266862775/10350057415002651796494521i (0.0192661750015667 + 0.0873212436625393i)"
+    }
+  ],
+  "log(neg1(), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:f8feb27b8764c7208d313f5ec2c078f24747e02b35a04e6a7f2b84e454be3264:output",
+      "lane": "abstract",
+      "result": "≈ 287682072452/3141592653589i (0.0915720477393363i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:f6a6f882cd9896e6c865185859b8155fa17c146a2558d0b3b6320bd4b0b73365:output",
+      "lane": "geometric",
+      "result": "≈ 287682072452/3141592653589i (0.0915720477393363i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:775473592846f1062d88e04ec8809c9c51654c9eafcf78b5a34fe4ecd4571759:output",
+      "lane": "logarithmic",
+      "result": "≈ 287682072452/3141592653589i (0.0915720477393363i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:229aac5597ce518e5d56672d847acd74fa0d56afc151ae29009c8d0da0012cd3:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 287682072475/3141592653589i (0.0915720477466574i)"
+    }
+  ],
+  "log(one(), 0.75)": [
+    {
+      "branch": "pole",
+      "id": "local:a7186af05863b105938a5a5190c9ead5e8adbe7b26fbbec7afcfd0aec0796319:output",
+      "lane": "abstract",
+      "result": "Undefined · undefined base 1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:f7862f1d5dca8e213ca8eec58f6c36bd8ff7191221d129477ff74a0b5e7b474b:output",
+      "lane": "geometric",
+      "result": "Undefined · undefined base 1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:351625b1412859e9bec618ed75b050824210afaa3e0c0db0b3d12e2027a2446c:output",
+      "lane": "logarithmic",
+      "result": "Undefined · undefined base 1"
+    },
+    {
+      "branch": "pole",
+      "id": "local:8962b7bbb7ef53e8deb2cbdb082b7bd781a30ab04713753c5f2e38e211864366:output",
+      "lane": "recursive_or_fractal",
+      "result": "Undefined · undefined base 1"
+    }
+  ],
+  "pow(0.5, i())": [
+    {
+      "branch": "principal",
+      "id": "local:6811f9f41fc6207f450a0d889dc4c73de18e928dbcc8367203858d0d35273e07:output",
+      "lane": "abstract",
+      "result": "≈ 769238901363/1000000000000 − 319480638157/500000000000i (0.769238901363 − 0.638961276314i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:7c6dc0f6f88b479ef604aeb450702fc1cebd4655340f940b6239d76930e505f5:output",
+      "lane": "geometric",
+      "result": "≈ 384619450677/500000000000 − 25558451053/40000000000i (0.769238901354 − 0.638961276325i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:ec8453ff6275fc6dd5e06ed45edd38fa427e58e004b9055584dcc602cdfcb7cb:output",
+      "lane": "logarithmic",
+      "result": "≈ 769238901363/1000000000000 − 319480638157/500000000000i (0.769238901363 − 0.638961276314i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1ba9dd64c4e8acaf9e3d7d667c3dee9fd34b4f9ec7c9a6039da838f343e83264:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 19230972534082205444247/25000000000000000000000 − 319480638157046313157349/500000000000000000000000i (0.769238901363288 − 0.638961276314093i)"
+    }
+  ],
+  "pow(i(), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:a19141cb48302ef5eb3b52677ca0ba1d1a61c35aa301788138a49a23145baa50:output",
+      "lane": "abstract",
+      "result": "≈ 76536686473/200000000000 + 923879532511/1000000000000i (0.382683432365 + 0.923879532511i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b038b85005ae69c5f1b5b6ddd1fd9ab93d35cce757c81212e6440398eb94a811:output",
+      "lane": "geometric",
+      "result": "≈ 76536686471545802957013/200000000000000000000000 + 923879532493446288882291/1000000000000000000000000i (0.382683432357729 + 0.923879532493446i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b52392da1b01e443273b7f43c34e5f52e22c062f5e722239c0755d316cb1cacf:output",
+      "lane": "logarithmic",
+      "result": "≈ 76536686473/200000000000 + 923879532511/1000000000000i (0.382683432365 + 0.923879532511i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e6c7d3f00ff929afa0412d34cd289b077f153a67d7e85268b9b5e47ab68fc791:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 382683432364852231884843/1000000000000000000000000 + 230969883127419864499869/250000000000000000000000i (0.382683432364852 + 0.923879532509679i)"
+    }
+  ],
+  "pow(minus(0.5), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:db745424f24c8f2f19b8b905caee929f247f0657bfbb35e107a7df1b4fe303cc:output",
+      "lane": "abstract",
+      "result": "≈ -420448207626871379533687/1000000000000000000000000 + 210224103813138387988093/500000000000000000000000i (-0.420448207626871 + 0.420448207626277i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:a59b34e492d7eddd89bef2b79f920b165267d7a1ba64790a8a4f34324331f5d1:output",
+      "lane": "geometric",
+      "result": "≈ -84089641524525747769313/200000000000000000000000 + 42044820762203413528907/100000000000000000000000i (-0.420448207622629 + 0.420448207622034i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b70e430cc4fe95a7657cee4a7e486edcc4519a3db65d31e1b11e9283799079d1:output",
+      "lane": "logarithmic",
+      "result": "≈ -168179283050465709101/400000000000000000000 + 84089641525113933839/200000000000000000000i (-0.420448207626164 + 0.420448207625570i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e16cd33486ae096b02be933d2009d53a2829949a653b44403c5a1932009f459f:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -52556025953190603717250652072821273049380370283/125000000000000000000000000000000000000000000000 + 42044820762556989935880443213477470813957051927/100000000000000000000000000000000000000000000000i (-0.420448207625525 + 0.420448207625570i)"
+    }
+  ],
+  "pow(neg1(), 0.75)": [
+    {
+      "branch": "principal",
+      "id": "local:6820cdab8d02c0839484fa1d81113896b9ff79933ac7082cadf0c43fb36c90c7:output",
+      "lane": "abstract",
+      "result": "≈ -707106781187/1000000000000 + 353553390593/500000000000i (-0.707106781187 + 0.707106781186i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1d7ec1db621d33847a786e9f2f9bea0b33d64f4adeb84ed41233e010f60ac9d2:output",
+      "lane": "geometric",
+      "result": "≈ -176776695291800252531691/250000000000000000000000 + 88388347645775126265849/125000000000000000000000i (-0.707106781167201 + 0.707106781166201i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b0673af09f83afbe6def594de5055b2efb554c6ee92d07804a1f255c021808d6:output",
+      "lane": "logarithmic",
+      "result": "≈ -707106781187/1000000000000 + 353553390593/500000000000i (-0.707106781187 + 0.707106781186i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:ae8fc3b6050bde11cba2042cd4cb1e8d65ab235d2364d89f6010c551a2d7e967:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -88388347648260797058987/125000000000000000000000 + 70710678118616217423703/100000000000000000000000i (-0.707106781186086 + 0.707106781186162i)"
+    }
+  ],
+  "sigma(i())": [
+    {
+      "branch": "principal",
+      "id": "local:979c17edf765ce00a049dcf1d109bf8e25808f2026c26409d7b0d3fa8643fb55:output",
+      "lane": "abstract",
+      "result": "≈ 96268894116750000000000/192537788233501449626893 + 52591936550500000000000/192537788233501449626893i (0.499999999999996 + 0.273151244921952i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:027ddc621c88d4d85a87feef7c8c8032fb045855f0e73e72a0115662612dadde:output",
+      "lane": "geometric",
+      "result": "≈ 1540302305866351935205596/3080604611733662721488401 + 841470984808060410965010/3080604611733662721488401i (0.499999999999844 + 0.273151244922180i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e1f14485e24d184b3560c00c0a9886598129433ba0f3db169020316507f85fcb:output",
+      "lane": "logarithmic",
+      "result": "≈ 96268894116750000000000/192537788233501449626893 + 52591936550500000000000/192537788233501449626893i (0.499999999999996 + 0.273151244921952i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1f8be2e5593566e49b65b4cf8531584022e4c3c3543f336ff37543d87ec56d31:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 101107023154328374811968000000000000000000/202214046308671194025905231563858619006159 + 55235018490022596498176000000000000000000/202214046308671194025905231563858619006159i (0.499999999999964 + 0.273151244922465i)"
+    }
+  ],
+  "sin(i())": [
+    {
+      "branch": "principal",
+      "id": "local:ace248c3e1441161125fd85ccb40dd1e60be6e0c2b57447f1bf90437bcfd7b5b:output",
+      "lane": "abstract",
+      "result": "≈ 293800298411/250000000000i (1.175201193644i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5b0551b23e170e765497c73dee85aca312d416b869b4e31556649190c1fc611c:output",
+      "lane": "geometric",
+      "result": "≈ 2350402387285281718171541/2000000000000000000000000i (1.17520119364264i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:45e22c5879e076f457fefd184b26c0dfe2122b3770eeb96f72e848c615744832:output",
+      "lane": "logarithmic",
+      "result": "≈ 293800298411/250000000000i (1.175201193644i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:bdf396f6f79a93b2babd06445f09eea0cb1c8e79db8c82c425c0f710781d4307:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 146900149205496796160441/125000000000000000000000i (1.17520119364397i)"
+    }
+  ],
+  "sinh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:54cd56359bc36e56709b3ac101ee3e75a6e1f64fe68efd6a508f1cb93cadd95e:output",
+      "lane": "abstract",
+      "result": "≈ 336588393923/400000000000i (0.8414709848075i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:cd2b6190bf0c9790ca01c708ba2c5a30a1961b86f1573d6758c1ef21b7e299db:output",
+      "lane": "geometric",
+      "result": "≈ 336588393923/400000000000i (0.8414709848075i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:94853ab68d85f2584a6436b16cffbb29ab71972b387524b17e91b9aaac633f35:output",
+      "lane": "logarithmic",
+      "result": "≈ 336588393923/400000000000i (0.8414709848075i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:1bb2f6727f06511c43e055376a435c73ec48624c6c4dac34e3829c54bf7acca8:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 958851077209/2000000000000000000000000 + 84147098480806041096501/100000000000000000000000i (4.794255386045E-13 + 0.841470984808060i)"
+    }
+  ],
+  "sqrt(i())": [
+    {
+      "branch": "principal",
+      "id": "local:017d7b964a73d8d216b871d2112082441107a2edc774bd7b6c967ba9dc6f0a91:output",
+      "lane": "abstract",
+      "result": "≈ 13356869452975155777793/18889465931478580854784 + 13356869452975155777793/18889465931478580854784i (0.707106781177780 + 0.707106781177780i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:c27731b5334541c4a97b5159f76de83b15b5aaf9c8d56676180ad658d8868429:output",
+      "lane": "geometric",
+      "result": "≈ 353553390593/500000000000 + 353553390593/500000000000i (0.707106781186 + 0.707106781186i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:c9540d1091cc709ce45d0ba73107e2dfa9756d813976090c333249f25525c8b8:output",
+      "lane": "logarithmic",
+      "result": "≈ 353553390593/500000000000 + 353553390593/500000000000i (0.707106781186 + 0.707106781186i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:6521e2f5fc11c0332c26713396b5e859de68be4d4b32ce5b72aa6e717df6af3e:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 213709911246601118443017/302231454903657293676544 + 213709911246601118443017/302231454903657293676544i (0.707106781174467 + 0.707106781174467i)"
+    }
+  ],
+  "sqrt(minus(0.5))": [
+    {
+      "branch": "principal",
+      "id": "local:381e4bef229c92d974fe719aedfdf8c675b4b693f05a697404db6246bdaf33b4:output",
+      "lane": "abstract",
+      "result": "≈ 106854955624384350318335/151115727451828646838272i (0.707106781181639i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:e60327690cbab014d297ad13957d85b651e97cc46e271df8b505e94f9406395b:output",
+      "lane": "geometric",
+      "result": "≈ 353553390592646446609407/500000000000000000000000i (0.707106781185293i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:8c288c8dfc93d2616298e72a527b7473a02ccecf5652310bcce4cee7accc5250:output",
+      "lane": "logarithmic",
+      "result": "≈ 141421356236858578643763/200000000000000000000000i (0.707106781184293i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:d0880acc85fc1cd04192d140491da9941af74beefc679edb11c635132bccbc13:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 854839645029658288532017/1208925819614629174706176i (0.707106781210245i)"
+    }
+  ],
+  "sqrt(neg1())": [
+    {
+      "branch": "principal",
+      "id": "local:9bb0ab5ca1451ab985d0b39f801c815ed9faec708704e56d06ba491824b21680:output",
+      "lane": "abstract",
+      "result": "≈ 18889465931134983471105/18889465931478580854784i (0.999999999981810i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:429063b25645d2510856727087810c42400f244bb8b49731ff4b319651de3f1f:output",
+      "lane": "geometric",
+      "result": "≈ 999999999999/1000000000000i (0.999999999999i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:78d6a81b97906351eba348178be001531529414ce98de57b061d3372650d92ea:output",
+      "lane": "logarithmic",
+      "result": "≈ 999999999999/1000000000000i (0.999999999999i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:bb61e08287b7053dda4f3a5949e4f1eb49c7d7b8b9649e96512bd6e474add16b:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 302231454904262025071819/302231454903657293676544i (1.00000000000200i)"
+    }
+  ],
+  "tan(i())": [
+    {
+      "branch": "principal",
+      "id": "local:28bd4ff20ef012e87e3220734a524b6c47e69830b3674c80aa7833f68820a01d:output",
+      "lane": "abstract",
+      "result": "≈ 1175201193644/1543080634815i (0.761594155956014i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:8bb08aa2f1bcd2c9f977092565c975d831ac325547799647c41661f84b991745:output",
+      "lane": "geometric",
+      "result": "≈ 1175201193644/1543080634815i (0.761594155956014i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:5bce759a91ee67f90bbe95580b4c9f4448038aabe998f72d2abb37d3540cc0f3:output",
+      "lane": "logarithmic",
+      "result": "≈ 216166179191/283833820809i (0.761594155956716i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:bf0bc64f86afcd7046a4bda36b83beaf57802c05fc23f87974de864b01585eae:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ 146900149205496796160441/192885079351831038650809i (0.761594155956171i)"
+    }
+  ],
+  "tanh(i())": [
+    {
+      "branch": "principal",
+      "id": "local:8b989b1d7ea36696a74c5dcef5e3b7012ea9c4f7ccf306068799a541b2892860:output",
+      "lane": "abstract",
+      "result": "≈ -1682941969615/1167706326905111308933697 + 1818594853650036184401640/1167706326905111308933697i (-1.44123734781456E-12 + 1.55740772465457i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:a44d4b9fcb19cb6bfa6bf4dd9667c714c0abf8618469b6ed3a2a7f71c163ab1b:output",
+      "lane": "geometric",
+      "result": "≈ -1682941969615/1167706326905111308933697 + 1818594853650036184401640/1167706326905111308933697i (-1.44123734781456E-12 + 1.55740772465457i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:b233866b0a345a4da8d517cfc55d508ee048c92a919513629f89155a65b8333d:output",
+      "lane": "logarithmic",
+      "result": "≈ -525941863071/1167706326903474058136929 + 1818594853650000000000000/1167706326903474058136929i (-4.50405937651887E-13 + 1.55740772465672i)"
+    },
+    {
+      "branch": "principal",
+      "id": "local:f98e134d7fcfd37e156bedb852a0192d55d0fafbd88995820918c6165120e38c:output",
+      "lane": "recursive_or_fractal",
+      "result": "≈ -1917702154417291601168424840412196569/1167706326901656661654947200590426067389533239281 + 1818594853648557202569209822256938233085287387200/1167706326901656661654947200590426067389533239281i (-1.64228120567407E-12 + 1.55740772465791i)"
+    }
+  ]
+}

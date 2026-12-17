@@ -1,0 +1,37 @@
+{
+  "readings": {
+    "exact": 2749951,
+    "guard": 20430,
+    "input": 2436,
+    "interval": 125151
+  },
+  "projections": 1220854,
+  "events": {
+    "exact": 54014892,
+    "guard": 204075,
+    "input": 22812,
+    "interval": 1126644
+  },
+  "native_signed_pairs": 3977,
+  "derivation_steps": 35390,
+  "ordered_arguments": 59575,
+  "certificate_roots": 17481,
+  "same_value_spatial_matches": 2776,
+  "published_bindings": 2875,
+  "additional_readings": 12,
+  "address_rows": 8545887,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "rows": 8545887,
+    "errors": 0
+  },
+  "cells": 6970,
+  "roles": {
+    "execution": 2897968,
+    "recipe": 2749951,
+    "surface": 2897968
+  },
+  "integrity": [
+    "ok"
+  ]
+}

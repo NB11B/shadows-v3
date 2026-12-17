@@ -1,0 +1,5 @@
+<RCC><qresource prefix="/">
+<file>Main.qml</file>
+<file>SpaceView.qml</file>
+<file alias="Map.json">../data/Map.json</file>
+</qresource></RCC>

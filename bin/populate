@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run explicitly, using the same user profile as the Qt application by default.
+set -eu
+cd "$(dirname "$0")/.."
+export PYTHONPATH=backend OPENBLAS_NUM_THREADS=1
+if [ -r ../SHADOWS.sqlite3 ]; then export SHADOWS_GRAPH="${SHADOWS_GRAPH:-$PWD/../SHADOWS.sqlite3}"; fi
+bin/engines
+python backend/populate.py --profile "${XDG_DATA_HOME:-$HOME/.local/share}/SHADOWS/shadows-v3" --stage build/population.db --report build/population.json "$@"

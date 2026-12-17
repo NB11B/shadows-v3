@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+bin/engines
+cd build
+qmake6 ../shadows-v3.pro
+make -j4

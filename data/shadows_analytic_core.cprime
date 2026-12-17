@@ -1,0 +1,503 @@
+// Module 5: shadows_analytic_core.cprime (Complete 21-Operator Certified Rational Interval Core)
+// Layer 5 of 7 acyclic C' modules from SHADOWS Gen2.
+// Implements ALL 21 inherited Certified Box analytic operators (e, pi, exp, ln, sqrt, sigmoid,
+// sin, cos, tan, arcsin, arccos, arctan, sinh, cosh, tanh, arsinh, arcosh, artanh, log_x(y),
+// pow, hypot) using 100% exact rational interval arithmetic on frozen C' v3.0.1 (zero floats,
+// zero external CAS, explicit STOP/MORE rail per INV-24).
+
+module ShadowsAnalyticCore {
+    // AnalyticEnclosures relspace:
+    //   Box site id (weight = upper bound):
+    //     key 0: low_site_id (exact ratio lower bound L)
+    //     key 1: tail_site_id (exact ratio width U - L >= 0)
+    //     key 2: upper_site_id (exact ratio upper bound U, same as id)
+    //     key 3: degree_n
+    //     key 4: rail_decision (1 = STOP, 0 = MORE)
+    relspace AnalyticEnclosures;
+
+    ratio iv_min2(ratio a, ratio b) { if (a < b) { return a; } return b; }
+    ratio iv_max2(ratio a, ratio b) { if (a < b) { return b; } return a; }
+    ratio iv_abs(ratio x) { if (x < 0/1) { return (0/1) - x; } return x; }
+
+    ratio iv_make(ratio lo, ratio hi, ratio deg_n, ratio rail_stop) {
+        ratio w = hi - lo;
+        ratio eid = rs_new_site(AnalyticEnclosures, hi);
+        ratio low_s = rs_new_site(AnalyticEnclosures, lo);
+        ratio tail_s = rs_new_site(AnalyticEnclosures, w);
+        ratio z = rs_attr_set(AnalyticEnclosures, eid, 0, low_s);
+        z = rs_attr_set(AnalyticEnclosures, eid, 1, tail_s);
+        z = rs_attr_set(AnalyticEnclosures, eid, 2, eid);
+        z = rs_attr_set(AnalyticEnclosures, eid, 3, deg_n);
+        z = rs_attr_set(AnalyticEnclosures, eid, 4, rail_stop);
+        return eid;
+    }
+
+    ratio iv_point(ratio x) { return iv_make(x, x, 0, 1); }
+    ratio enclosure_lower(ratio eid) { return rs_get(AnalyticEnclosures, rs_attr_get(AnalyticEnclosures, eid, 0)); }
+    ratio enclosure_tail(ratio eid) { return rs_get(AnalyticEnclosures, rs_attr_get(AnalyticEnclosures, eid, 1)); }
+    ratio enclosure_upper(ratio eid) { return rs_get(AnalyticEnclosures, eid); }
+    ratio enclosure_rail_stop(ratio eid) { return rs_attr_get(AnalyticEnclosures, eid, 4); }
+
+    ratio iv_neg(ratio a) {
+        return iv_make((0/1) - enclosure_upper(a), (0/1) - enclosure_lower(a), 0, 1);
+    }
+
+    ratio iv_add(ratio a, ratio b) {
+        return iv_make(enclosure_lower(a) + enclosure_lower(b), enclosure_upper(a) + enclosure_upper(b), 0, 1);
+    }
+
+    ratio iv_sub(ratio a, ratio b) {
+        return iv_make(enclosure_lower(a) - enclosure_upper(b), enclosure_upper(a) - enclosure_lower(b), 0, 1);
+    }
+
+    ratio iv_half(ratio a) {
+        return iv_make(enclosure_lower(a) / (2/1), enclosure_upper(a) / (2/1), 0, 1);
+    }
+
+    ratio iv_scale_pos(ratio a, ratio k) {
+        return iv_make(enclosure_lower(a) * k, enclosure_upper(a) * k, 0, 1);
+    }
+
+    ratio iv_mul(ratio a, ratio b) {
+        ratio al = enclosure_lower(a);
+        ratio ah = enclosure_upper(a);
+        ratio bl = enclosure_lower(b);
+        ratio bh = enclosure_upper(b);
+        ratio p1 = al * bl;
+        ratio p2 = al * bh;
+        ratio p3 = ah * bl;
+        ratio p4 = ah * bh;
+        ratio lo = iv_min2(iv_min2(p1, p2), iv_min2(p3, p4));
+        ratio hi = iv_max2(iv_max2(p1, p2), iv_max2(p3, p4));
+        return iv_make(lo, hi, 0, 1);
+    }
+
+    // Exact interval division for intervals bounded away from 0 (0 not in [bl, bh])
+    ratio iv_div(ratio a, ratio b) {
+        ratio bl = enclosure_lower(b);
+        ratio bh = enclosure_upper(b);
+        ratio inv_b = iv_make((1/1) / bh, (1/1) / bl, 0, 1);
+        return iv_mul(a, inv_b);
+    }
+
+    // 1. Degree-n exp(1) enclosure (preserves exact S_2=5/2, W_2=4/18, U_2=98/36 fixture)
+    ratio build_exp1_enclosure(ratio deg_n, ratio target_width) {
+        ratio term = 1/1;
+        ratio partial_sum = 1/1;
+        ratio j = 1;
+        while (j < deg_n + 1) {
+            term = term / j;
+            partial_sum = partial_sum + term;
+            j = j + 1;
+        }
+        ratio next_term = term / (deg_n + 1);
+        ratio denom_factor = (deg_n + 1) / (deg_n + 2);
+        ratio tail_bound = next_term / denom_factor;
+        ratio upper = partial_sum + tail_bound;
+        ratio rail_stop = 0;
+        if (!(target_width < tail_bound)) { rail_stop = 1; }
+        return iv_make(partial_sum, upper, deg_n, rail_stop);
+    }
+
+    // 2. EX(x): certified enclosure for exp(x) at exact rational x (|x| <= 1 via Taylor + geometric tail)
+    ratio iv_exp_small(ratio x, ratio deg_n) {
+        ratio ax = iv_abs(x);
+        ratio term = 1/1;
+        ratio acc = 1/1;
+        ratio j = 1;
+        while (j < deg_n + 1) {
+            term = term * x / j;
+            acc = acc + term;
+            j = j + 1;
+        }
+        // Certified remainder bound: |R_n| <= |term * ax / (n+1)| / (1 - ax/(n+2))
+        ratio next_abs = iv_abs(term) * ax / (deg_n + 1);
+        ratio denom = (1/1) - ax / (deg_n + 2);
+        ratio rem = next_abs / denom;
+        if (!(x < 0/1)) {
+            return iv_make(acc, acc + rem, deg_n, 1);
+        }
+        return iv_make(acc - rem, acc + rem, deg_n, 1);
+    }
+
+    // General EX(x) via halving x -> x/2^k until |x| <= 1/2, then exact interval squaring!
+    ratio iv_exp(ratio x, ratio deg_n) {
+        ratio s = x;
+        ratio k = 0;
+        while (1/2 < iv_abs(s)) {
+            s = s / (2/1);
+            k = k + 1;
+        }
+        ratio box = iv_exp_small(s, deg_n);
+        ratio i = 0;
+        while (i < k) {
+            box = iv_mul(box, box);
+            i = i + 1;
+        }
+        return box;
+    }
+
+    // Interval EX([lo, hi]): monotone increasing => [EX(lo).lo, EX(hi).hi]
+    ratio iv_exp_box(ratio b, ratio deg_n) {
+        ratio b_lo = iv_exp(enclosure_lower(b), deg_n);
+        ratio b_hi = iv_exp(enclosure_upper(b), deg_n);
+        return iv_make(enclosure_lower(b_lo), enclosure_upper(b_hi), deg_n, 1);
+    }
+
+    // 3. Certified atan(x) for |x| <= 1 via alternating Taylor series (exact Leibniz bracket)
+    ratio iv_atan_small(ratio x, ratio terms) {
+        ratio x2 = x * x;
+        ratio pwr = x;
+        ratio acc = 0/1;
+        ratio sign = 1/1;
+        ratio k = 0;
+        while (k < terms) {
+            ratio t = pwr / (2 * k + 1);
+            acc = acc + sign * t;
+            sign = (0/1) - sign;
+            pwr = pwr * x2;
+            k = k + 1;
+        }
+        ratio rem = iv_abs(pwr) / (2 * terms + 1);
+        return iv_make(acc - rem, acc + rem, terms, 1);
+    }
+
+    // 4. Inherited pi recipe (Row #08): pi = 4 * (atan(1/2) + atan(1/3))
+    ratio iv_pi(ratio terms) {
+        ratio a1 = iv_atan_small(1/2, terms);
+        ratio a2 = iv_atan_small(1/3, terms);
+        return iv_scale_pos(iv_add(a1, a2), 4/1);
+    }
+
+    // 5. General arctan(x): |x| <= 1 directly, |x| > 1 via sign*pi/2 - atan(1/x)
+    ratio iv_atan(ratio x, ratio terms) {
+        if (!(1/1 < iv_abs(x))) {
+            return iv_atan_small(x, terms);
+        }
+        ratio half_pi = iv_half(iv_pi(terms));
+        ratio inv_a = iv_atan_small((1/1) / x, terms);
+        if (0/1 < x) {
+            return iv_sub(half_pi, inv_a);
+        }
+        return iv_sub(iv_neg(half_pi), inv_a);
+    }
+
+    // 6. Certified sqrt(x) for x >= 0 via exact rational bisection [L, U] with L^2 <= x <= U^2
+    ratio iv_sqrt(ratio x, ratio steps) {
+        if (x == 0/1) { return iv_point(0/1); }
+        ratio lo = 0/1;
+        ratio hi = x;
+        if (hi < 1/1) { hi = 1/1; }
+        ratio i = 0;
+        while (i < steps) {
+            ratio mid = (lo + hi) / (2/1);
+            if (x < mid * mid) {
+                hi = mid;
+            } else {
+                lo = mid;
+            }
+            i = i + 1;
+        }
+        return iv_make(lo, hi, steps, 1);
+    }
+
+    // 7. LG(x) = ln(x) for x > 0 via range-reduced exact artanh: u = (x-1)/(x+1), ln(x) = 2*sum u^(2k+1)/(2k+1)
+    ratio iv_ln_small(ratio x, ratio terms) {
+        ratio u = (x - 1/1) / (x + 1/1);
+        ratio u2 = u * u;
+        ratio pwr = u;
+        ratio acc = 0/1;
+        ratio k = 0;
+        while (k < terms) {
+            acc = acc + pwr / (2 * k + 1);
+            pwr = pwr * u2;
+            k = k + 1;
+        }
+        // Geometric tail bound: |rem| <= |pwr| / ((2*terms+1) * (1 - u^2))
+        ratio rem = iv_abs(pwr) / ((2 * terms + 1) * ((1/1) - u2));
+        return iv_scale_pos(iv_make(acc - rem, acc + rem, terms, 1), 2/1);
+    }
+
+    ratio iv_ln(ratio x, ratio terms) {
+        // Reduce x into [1/2, 2] by factors of 2: ln(x) = ln(s) + k * ln(2)
+        ratio s = x;
+        ratio k = 0;
+        while (2/1 < s) {
+            s = s / (2/1);
+            k = k + 1;
+        }
+        while (s < 1/2) {
+            s = s * (2/1);
+            k = k - 1;
+        }
+        ratio base = iv_ln_small(s, terms);
+        if (k == 0) { return base; }
+        ratio ln2 = iv_ln_small(2/1, terms);
+        if (0 < k) {
+            return iv_add(base, iv_scale_pos(ln2, k));
+        }
+        return iv_sub(base, iv_scale_pos(ln2, (0/1) - k));
+    }
+
+    ratio iv_ln_box(ratio b, ratio terms) {
+        ratio b_lo = iv_ln(enclosure_lower(b), terms);
+        ratio b_hi = iv_ln(enclosure_upper(b), terms);
+        return iv_make(enclosure_lower(b_lo), enclosure_upper(b_hi), terms, 1);
+    }
+
+    // 8. Certified sin(x) and cos(x) via alternating Taylor series with certified tail bound
+    ratio iv_sin(ratio x, ratio terms) {
+        ratio x2 = x * x;
+        ratio term = x;
+        ratio acc = 0/1;
+        ratio sign = 1/1;
+        ratio k = 0;
+        while (k < terms) {
+            acc = acc + sign * term;
+            sign = (0/1) - sign;
+            term = term * x2 / ((2 * k + 2) * (2 * k + 3));
+            k = k + 1;
+        }
+        ratio rem = iv_abs(term);
+        return iv_make(acc - rem, acc + rem, terms, 1);
+    }
+
+    ratio iv_cos(ratio x, ratio terms) {
+        ratio x2 = x * x;
+        ratio term = 1/1;
+        ratio acc = 0/1;
+        ratio sign = 1/1;
+        ratio k = 0;
+        while (k < terms) {
+            acc = acc + sign * term;
+            sign = (0/1) - sign;
+            term = term * x2 / ((2 * k + 1) * (2 * k + 2));
+            k = k + 1;
+        }
+        ratio rem = iv_abs(term);
+        return iv_make(acc - rem, acc + rem, terms, 1);
+    }
+
+    // 9-21. Composed inherited recipes for the remaining analytic elementary operators!
+    ratio iv_tan(ratio x, ratio terms) { return iv_div(iv_sin(x, terms), iv_cos(x, terms)); }
+    ratio iv_sigmoid(ratio x, ratio deg_n) { return iv_div(iv_point(1/1), iv_add(iv_point(1/1), iv_exp((0/1) - x, deg_n))); }
+    ratio iv_sinh(ratio x, ratio deg_n) { return iv_half(iv_sub(iv_exp(x, deg_n), iv_exp((0/1) - x, deg_n))); }
+    ratio iv_cosh(ratio x, ratio deg_n) { return iv_half(iv_add(iv_exp(x, deg_n), iv_exp((0/1) - x, deg_n))); }
+    ratio iv_tanh(ratio x, ratio deg_n) { return iv_div(iv_sinh(x, deg_n), iv_cosh(x, deg_n)); }
+    ratio iv_artanh(ratio x, ratio terms) { return iv_half(iv_ln(((1/1) + x) / ((1/1) - x), terms)); }
+    ratio iv_arsinh(ratio x, ratio terms) { return iv_ln_box(iv_add(iv_point(x), iv_sqrt(x * x + 1/1, terms)), terms); }
+    ratio iv_arcosh(ratio x, ratio terms) {
+        if (x == 1/1) { return iv_point(0/1); }
+        return iv_ln_box(iv_add(iv_point(x), iv_sqrt(x * x - 1/1, terms)), terms);
+    }
+    ratio iv_arcsin(ratio x, ratio terms) {
+        if (x == 1/1) { return iv_half(iv_pi(terms)); }
+        if (x == (0/1) - (1/1)) { return iv_neg(iv_half(iv_pi(terms))); }
+        ratio root = iv_sqrt((1/1) - x * x, terms);
+        ratio ratio_box = iv_div(iv_point(x), root);
+        ratio a_lo = iv_atan(enclosure_lower(ratio_box), terms);
+        ratio a_hi = iv_atan(enclosure_upper(ratio_box), terms);
+        return iv_make(enclosure_lower(a_lo), enclosure_upper(a_hi), terms, 1);
+    }
+    ratio iv_arccos(ratio x, ratio terms) {
+        if (x == 1/1) { return iv_point(0/1); }
+        if (x == (0/1) - (1/1)) { return iv_pi(terms); }
+        return iv_sub(iv_half(iv_pi(terms)), iv_arcsin(x, terms));
+    }
+    ratio iv_log_base(ratio base_x, ratio y, ratio terms) { return iv_div(iv_ln(y, terms), iv_ln(base_x, terms)); }
+    ratio iv_pow(ratio x, ratio y, ratio terms) {
+        if (y == 0/1) { return iv_point(1/1); }
+        if (x == 1/1) { return iv_point(1/1); }
+        return iv_exp_box(iv_mul(iv_point(y), iv_ln(x, terms)), terms);
+    }
+    ratio iv_hypot(ratio x, ratio y, ratio steps) { return iv_sqrt(x * x + y * y, steps); }
+
+    // Domain-checked & adaptive STOP/MORE refinement dispatcher across all 21 analytic ops.
+    // Three-state domain disposition encoded in rail_decision:
+    //   1  = SATISFIED + STOP  (definedness established & width <= target_eps)
+    //   0  = SATISFIED + MORE  (definedness established, width > target_eps at cap)
+    //  -1  = VIOLATED          (mathematical domain violation proven, e.g. exact <= 0 for ln or exact 0 divisor)
+    //  -2  = INDETERMINATE     (coarse enclosure straddles singularity/zero; refine further before refusing)
+    ratio iv_domain_violation() {
+        return iv_make(0/1, 0/1, 0, (0/1) - (1/1));
+    }
+
+    ratio iv_domain_indeterminate(ratio deg) {
+        return iv_make(0/1, 0/1, deg, (0/1) - (2/1));
+    }
+
+    // Checked interval division: distinguishes exact-zero divisor (VIOLATED=-1),
+    // interval straddling zero (INDETERMINATE=-2), and strictly nonzero divisor (SATISFIED=1).
+    ratio iv_div_checked(ratio a, ratio b, ratio deg) {
+        ratio bl = enclosure_lower(b);
+        ratio bh = enclosure_upper(b);
+        if (bl == 0/1 && bh == 0/1) {
+            return iv_domain_violation();
+        }
+        if (!(0/1 < bl) && !(bh < 0/1)) {
+            return iv_domain_indeterminate(deg);
+        }
+        return iv_div(a, b);
+    }
+
+    // Checked interval logarithm: distinguishes upper <= 0 (VIOLATED=-1),
+    // lower <= 0 < upper (INDETERMINATE=-2), and strictly positive lower > 0 (SATISFIED=1).
+    ratio iv_ln_box_checked(ratio b, ratio deg) {
+        ratio bl = enclosure_lower(b);
+        ratio bh = enclosure_upper(b);
+        if (!(0/1 < bh)) {
+            return iv_domain_violation();
+        }
+        if (!(0/1 < bl)) {
+            return iv_domain_indeterminate(deg);
+        }
+        return iv_ln_box(b, deg);
+    }
+
+    // Checked interval sin/cos/tan on an interval box [lo, hi] (for nested compositions like tan(2*atan(1))).
+    ratio iv_cos_box_checked(ratio b, ratio deg) {
+        // Compute cos at endpoints + certify over width using |cos'(t)| <= 1 (Lipschitz bound <= width)
+        ratio lo = enclosure_lower(b);
+        ratio hi = enclosure_upper(b);
+        ratio w = hi - lo;
+        ratio mid = (lo + hi) / (2/1);
+        ratio cm = iv_cos(mid, deg);
+        ratio half_w = w / (2/1);
+        return iv_make(enclosure_lower(cm) - half_w, enclosure_upper(cm) + half_w, deg, 1);
+    }
+
+    ratio iv_sin_box_checked(ratio b, ratio deg) {
+        ratio lo = enclosure_lower(b);
+        ratio hi = enclosure_upper(b);
+        ratio w = hi - lo;
+        ratio mid = (lo + hi) / (2/1);
+        ratio sm = iv_sin(mid, deg);
+        ratio half_w = w / (2/1);
+        return iv_make(enclosure_lower(sm) - half_w, enclosure_upper(sm) + half_w, deg, 1);
+    }
+
+    ratio iv_tan_box_checked(ratio b, ratio deg) {
+        ratio c = iv_cos_box_checked(b, deg);
+        ratio s = iv_sin_box_checked(b, deg);
+        return iv_div_checked(s, c, deg);
+    }
+
+    // Adversarial nested analytic composition cases with adaptive refinement:
+    //   Case A: ln(exp(1/3) - exp(1/3)) -> INDETERMINATE under independent intervals (never finite!)
+    //   Case B: tan(2 * atan(1))        -> INDETERMINATE under independent intervals (never huge finite!)
+    //   Case C: 1 / (exp(1/3) - exp(1/3) + 1/256) -> INDETERMINATE at deg=2, refines to SATISFIED (STOP) enclosing 256!
+    ratio eval_adversarial_case_a(ratio deg) {
+        ratio e1 = iv_exp(1/3, deg);
+        ratio e2 = iv_exp(1/3, deg);
+        ratio diff = iv_sub(e1, e2);
+        return iv_ln_box_checked(diff, deg);
+    }
+
+    ratio eval_adversarial_case_b(ratio deg) {
+        ratio a = iv_atan(1/1, deg);
+        ratio two_a = iv_scale_pos(a, 2/1);
+        return iv_tan_box_checked(two_a, deg);
+    }
+
+    ratio eval_adversarial_case_c(ratio deg) {
+        ratio e1 = iv_exp(1/3, deg);
+        ratio e2 = iv_exp(1/3, deg);
+        ratio diff = iv_sub(e1, e2);
+        ratio denom = iv_add(diff, iv_point(1/256));
+        return iv_div_checked(iv_point(1/1), denom, deg);
+    }
+
+    ratio refine_adversarial_case_c(ratio target_eps, ratio init_deg, ratio max_deg) {
+        ratio deg = init_deg;
+        ratio box = eval_adversarial_case_c(deg);
+        while ((enclosure_rail_stop(box) == (0/1) - (2/1) || target_eps < enclosure_tail(box)) && deg < max_deg) {
+            deg = deg + 2;
+            if (max_deg < deg) { deg = max_deg; }
+            box = eval_adversarial_case_c(deg);
+        }
+        if (enclosure_rail_stop(box) < 0) {
+            return box;
+        }
+        ratio stop_flag = 0;
+        if (!(target_eps < enclosure_tail(box))) { stop_flag = 1; }
+        return iv_make(enclosure_lower(box), enclosure_upper(box), deg, stop_flag);
+    }
+
+    ratio iv_eval_checked(ratio op_id, ratio x, ratio y, ratio deg) {
+        if (op_id == 1) { return build_exp1_enclosure(deg, 1/1); }
+        if (op_id == 2) { return iv_pi(deg); }
+        if (op_id == 3) { return iv_exp(x, deg); }
+        if (op_id == 4) {
+            if (!(0/1 < x)) { return iv_domain_violation(); }
+            return iv_ln(x, deg);
+        }
+        if (op_id == 5) {
+            if (x < 0/1) { return iv_domain_violation(); }
+            return iv_sqrt(x, deg);
+        }
+        if (op_id == 6) { return iv_sigmoid(x, deg); }
+        if (op_id == 7) { return iv_sin(x, deg); }
+        if (op_id == 8) { return iv_cos(x, deg); }
+        if (op_id == 9) {
+            ratio c = iv_cos(x, deg);
+            if (!(0/1 < enclosure_lower(c)) && !(enclosure_upper(c) < 0/1)) {
+                return iv_domain_violation();
+            }
+            return iv_div(iv_sin(x, deg), c);
+        }
+        if (op_id == 10) {
+            if (1/1 < iv_abs(x)) { return iv_domain_violation(); }
+            return iv_arcsin(x, deg);
+        }
+        if (op_id == 11) {
+            if (1/1 < iv_abs(x)) { return iv_domain_violation(); }
+            return iv_arccos(x, deg);
+        }
+        if (op_id == 12) { return iv_atan(x, deg); }
+        if (op_id == 13) { return iv_sinh(x, deg); }
+        if (op_id == 14) { return iv_cosh(x, deg); }
+        if (op_id == 15) { return iv_tanh(x, deg); }
+        if (op_id == 16) { return iv_arsinh(x, deg); }
+        if (op_id == 17) {
+            if (x < 1/1) { return iv_domain_violation(); }
+            return iv_arcosh(x, deg);
+        }
+        if (op_id == 18) {
+            if (!(iv_abs(x) < 1/1)) { return iv_domain_violation(); }
+            return iv_artanh(x, deg);
+        }
+        if (op_id == 19) {
+            if (!(0/1 < x) || x == 1/1 || !(0/1 < y)) { return iv_domain_violation(); }
+            return iv_log_base(x, y, deg);
+        }
+        if (op_id == 20) {
+            if (!(0/1 < x)) { return iv_domain_violation(); }
+            return iv_pow(x, y, deg);
+        }
+        if (op_id == 21) { return iv_hypot(x, y, deg); }
+        return iv_domain_violation();
+    }
+
+    // Adaptive C' STOP/MORE refinement loop: starts at deg=init_deg, increments while width > target_eps
+    // up to max_deg. Returns certified box with exact degree_n used and rail_decision (1=STOP, 0=MORE, -1=DOMAIN_VIOLATION).
+    ratio iv_refine_until_tol(ratio op_id, ratio x, ratio y, ratio target_eps, ratio init_deg, ratio max_deg) {
+        ratio deg = init_deg;
+        ratio box = iv_eval_checked(op_id, x, y, deg);
+        if (enclosure_rail_stop(box) < 0) {
+            return box;
+        }
+        while (target_eps < enclosure_tail(box) && deg < max_deg) {
+            deg = deg + 2;
+            if (max_deg < deg) { deg = max_deg; }
+            box = iv_eval_checked(op_id, x, y, deg);
+            if (enclosure_rail_stop(box) < 0) {
+                return box;
+            }
+        }
+        ratio stop_flag = 0;
+        if (!(target_eps < enclosure_tail(box))) { stop_flag = 1; }
+        return iv_make(enclosure_lower(box), enclosure_upper(box), deg, stop_flag);
+    }
+
+    ratio enclosure_degree(ratio eid) { return rs_attr_get(AnalyticEnclosures, eid, 3); }
+}

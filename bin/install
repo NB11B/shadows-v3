@@ -1,0 +1,35 @@
+#!/bin/sh
+# Per-user install, with no modification to Omarchy or to legacy SHADOWS.
+set -eu
+cd "$(dirname "$0")/.."
+prefix=${PREFIX:-"$HOME/.local"}
+dir="$prefix/lib/shadows-v3"
+test -x build/shadows-v3
+desktop-file-validate packaging/shadows-v3.desktop
+install -Dm755 build/shadows-v3 "$dir/build/shadows-v3"
+install -Dm755 build/cprime/bin/cprime "$dir/build/cprime/bin/cprime"
+for name in inverse long-inverse wire atlas; do
+    if [ -x "build/$name" ]; then install -Dm755 "build/$name" "$dir/build/$name"; fi
+done
+for file in backend/*.py backend/shadows_jepa/*.py data/*.json data/*.cprime; do
+    install -Dm644 "$file" "$dir/$file"
+done
+install -Dm755 bin/run "$dir/bin/run"
+install -Dm644 packaging/shadows-v3.svg "$prefix/share/icons/hicolor/scalable/apps/shadows-v3.svg"
+install -d "$prefix/bin" "$prefix/share/applications"
+cat > "$prefix/bin/shadows-v3" <<'SCRIPT'
+#!/bin/sh
+set -eu
+lib=$(CDPATH= cd -- "$(dirname "$0")/../lib/shadows-v3" && pwd)
+if [ -z "${SHADOWS_GRAPH:-}" ] && [ -f "$lib/graph.path" ]; then
+    IFS= read -r SHADOWS_GRAPH < "$lib/graph.path"
+    export SHADOWS_GRAPH
+fi
+exec "$lib/bin/run" "$@"
+SCRIPT
+chmod 755 "$prefix/bin/shadows-v3"
+if [ -r ../SHADOWS.sqlite3 ]; then
+    realpath ../SHADOWS.sqlite3 > "$dir/graph.path"
+fi
+sed "s|^Exec=.*|Exec=\"$prefix/bin/shadows-v3\"|" packaging/shadows-v3.desktop > "$prefix/share/applications/shadows-v3.desktop"
+desktop-file-validate "$prefix/share/applications/shadows-v3.desktop"

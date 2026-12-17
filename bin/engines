@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p build
+cp -Ru vendor/cprime build/
+make -C build/cprime -j4
+arch=${SHADOWS_CUDA_ARCH:-sm_120}
+if [ "$arch" = off ] || ! command -v nvcc >/dev/null; then
+    exit 0
+fi
+build_cuda() {
+    target=$1
+    source=$2
+    shift 2
+    if [ ! "build/$target" -nt "$source" ] || [ ! "build/$target" -nt bin/engines ] ||
+        [ "$(cat "build/$target.arch" 2>/dev/null || true)" != "$arch" ]; then
+        nvcc -O3 "-arch=$arch" "$source" "$@" -o "build/$target.tmp"
+        mv "build/$target.tmp" "build/$target"
+        printf '%s\n' "$arch" > "build/$target.arch"
+    fi
+}
+build_cuda inverse vendor/inverse.cu -lsqlite3
+build_cuda long-inverse vendor/inverse.cu -DSHADOWS_LONG -lsqlite3
+build_cuda wire vendor/wire.cu
+build_cuda atlas vendor/atlas.cu
