@@ -1,8 +1,173 @@
 # SHADOWS v3
 
-Explore a calculation as a path through the Pascal tetrahedron. Enter an expression, compare its four mathematical representations, then follow its ordered primitive history back through inverse search.
+**SHADOWS is a desktop mathematics lab for exploring how an answer was built.** Type a calculation, see its steps as a path through a tetrahedron, then start from a point on that path and search for recorded constructions that match its address.
 
-![SHADOWS calculator](docs/calculator.png)
+A first question to try is **what changes when you swap the two numbers in an addition?** The answer stays the same. The order of the work changes. SHADOWS lets you see both facts at once.
+
+![SHADOWS calculator showing an expression and the steps that produced its result](docs/calculator.png)
+
+[Install on Linux](#quick-start-on-omarchy-or-arch-linux) · [Try the first experiment](#first-experiment) · [Explore the four lanes](#four-ways-to-build-a-square) · [User guide](docs/user-guide.md) · [Developer notes](docs/engineering.md)
+
+## Start with 1 + 1
+
+There are three things worth keeping track of even in this tiny calculation.
+
+| Question | Answer | Name in SHADOWS |
+|---|---|---|
+| What did I ask for? | `1 + 1` | Expression |
+| What work did I specify? | Take a first 1 and a second 1, then add them. | Construction |
+| What did I get? | `2` | Value |
+
+The two 1s have equal values, but they occupy different positions. You can see why those positions matter by changing the operation to subtraction and trying `3 - 1` and `1 - 3`.
+
+SHADOWS records the structure of the expression as a **tree**. The result sits above the operation's inputs. When you nest an operation inside another one, one branch of the tree gets longer.
+
+```text
+      1 + 1                    (1 + 1) × 3
+        +                           ×
+       / \                         / \
+      1   1                       +   3
+                                 / \
+                                1   1
+```
+
+The calculator reads the inputs before the operation that uses them. In the second tree it can compute the sum before multiplying by 3. The interface calls this order **postorder**.
+
+## How a calculation becomes a path
+
+SHADOWS uses a four-letter alphabet, **D, T, B, R**. A sequence of those letters is called a **word**. The app uses words to record several different things. Start with the one labeled **Surface**, which describes the expression you entered.
+
+In the arithmetic [grammar](backend/grammar.py), addition is written `BD` and the integer one is written `B`. The operation comes first in this encoding, followed by its inputs.
+
+```text
+Expression       1 + 1
+Surface parts    BD  B  B
+                 +   1  1
+Surface word     BDBB
+```
+
+Now read the word from left to right. Start with four counters at zero. Each letter increments its own counter by one. The counters always appear in the order **D, T, B, R**.
+
+| Letters read | D | T | B | R |
+|---|---:|---:|---:|---:|
+| Start | 0 | 0 | 0 | 0 |
+| B | 0 | 0 | 1 | 0 |
+| BD | 1 | 0 | 1 | 0 |
+| BDB | 1 | 0 | 2 | 0 |
+| BDBB | 1 | 0 | 3 | 0 |
+
+Each row is a **cell**. The sequence of rows is a **path**. A partial word such as `BD` is a **prefix**. Scrubbing through prefixes in Pascal 3D lets you retrace the path one letter at a time.
+
+### Why a Pascal tetrahedron?
+
+Imagine taking four steps. If you have only two choices at each step, the counts can be `(4,0)`, `(3,1)`, `(2,2)`, `(1,3)` or `(0,4)`. The number of ways to reach them is **1, 4, 6, 4, 1**. That's a row of Pascal's triangle.
+
+With three choices, the counts at a fixed step form a triangular grid. With four choices, they form a tetrahedral grid. Once you know the step number and three counts, you know the fourth. That is why four counters fit in a three-dimensional view.
+
+The **depth** of a word is its length. At depth *n*, the counts satisfy $d+t+b+r=n$. The number of different words reaching the same cell is the multinomial coefficient
+
+$$
+\frac{n!}{d!\,t!\,b!\,r!}.
+$$
+
+Here `4!` means `4 × 3 × 2 × 1`, and `0!` is 1. For our cell `(1,0,3,0)`, the formula gives four possible words. You can check by moving the single D through the four positions.
+
+| Rank | Word |
+|---:|---|
+| 0 | `DBBB` |
+| **1** | **`BDBB`** |
+| 2 | `BBDB` |
+| 3 | `BBBD` |
+
+SHADOWS sorts words using **D before T before B before R** and starts counting at zero. The position in this list is the **rank**. Combining cell and rank gives our first complete surface address, **`1,0,3,0#1`**.
+
+The cell counts all possible letter arrangements. Only some arrangements parse as mathematical expressions. Others may be meaningful in a different encoding. Recovering the word from an address is called **unranking**.
+
+![Pascal 3D view with an ordered path highlighted in the tetrahedron](docs/pascal.png)
+
+## First experiment
+
+After [starting the app](#quick-start-on-omarchy-or-arch-linux), try this with the standard calculator. It works without CUDA or an external archive.
+
+1. Enter `1 + 1` and choose **Calculate**. Open **Pascal 3D**. On the surface view, look for `BDBB`. Move the prefix control and compare the steps with the counter table above.
+2. Choose **Show execution**. The word changes to `BBBB`. You are now looking at the work used to produce the result. Choose **Show surface** to return.
+3. Calculate `1/2 + 1/5`. Then calculate `1/5 + 1/2`. Both give **7/10** because the same two quantities, five tenths and two tenths, were added.
+4. Open **Inverse**. Search for `cell:4,1,5,2`. Look for both calculations. Then search for `4,1,5,2#46204` to narrow the search to the first surface word.
+
+| Calculator input | Value | Surface word | Surface address |
+|---|---|---|---|
+| `1/2 + 1/5` | 7/10 | `BDRBDBRBTDDB` | `4,1,5,2#46204` |
+| `1/5 + 1/2` | 7/10 | `BDRBTDDBRBDB` | `4,1,5,2#46284` |
+
+**What changed?** The paths visit different intermediate cells and arrive at the same final cell. The ranks preserve which route each expression took. Now try a third construction, `1 - 3/10`. Predict whether its value, cell and rank will match before you look.
+
+## What actually happened during execution?
+
+The surface word describes the expression's structure. **Execution** follows the lower-level steps used to build or evaluate it. SHADOWS calls these steps **primitives**. In an addressed execution or call history, the letters have these roles.
+
+| Primitive | What it does |
+|---|---|
+| **D** | Split a selected endpoint into two branches. |
+| **T** | Split a selected endpoint into three branches. |
+| **B** | Record a bond involving specified endpoints. |
+| **R** | Return from a branch or call frame. |
+
+A surface tag such as `BD` means addition in the arithmetic grammar. Reading that tag as two execution instructions would give the wrong interpretation.
+
+For a small execution you can inspect in full, calculate **`1/2`**. Its surface word is `RBDB`. Its signed execution starts with one positive numerator unit and one positive denominator unit. A single D splits the denominator unit into two. The readout is now one over two. **Inspect events** shows which endpoint was split. If the numerator had been split instead, the same letter D would have produced two over one.
+
+This is why SHADOWS retains a **primitive history** alongside the word. It includes starting units called seeds, their signs, the targets of splits and the endpoints of bonds. A saved **receipt** links the expression, inputs, result and available history. For nested functions, a call history records the operators and their arguments. A call history can survive even when a numerical evaluation stops.
+
+## Four ways to build a square
+
+An **operator** is an instruction such as add, square or take a logarithm. A **lane** is one way to express an operator. Open **Four lanes** and try `sqr(1/2)`. Picture a square whose side is half a unit long. Its area is a quarter of a square unit.
+
+| Lane | Formula for a side x | How to read it |
+|---|---|---|
+| Abstract / algebraic | `sqr(x)` | Ask for the square directly. |
+| Geometric | `x × x` | Multiply width by height. |
+| Logarithmic | `exp(2 × ln(x))` | For positive x, doubling its logarithm squares the number when you exponentiate. |
+| Recursive / fractal | `4 × sqr(x/2)` | Cut the square into four smaller squares and add their areas. |
+
+For the last lane, each smaller side is 1/4. Each area is 1/16. Four of them give 1/4. The app writes the factor of four as two doublings. In this example, three lanes return the exact fraction `1/4` and the logarithmic lane reports an approximation to the same value. Compare the four surface words to see how the same mathematical idea leads to different constructions.
+
+The catalog contains **36 entries**, including constants and input variables. Try `log(2,8)` to ask which power of 2 gives 8. Try `sin(avg(sqr(1/2),sqrt(1/4)))` to follow a nested calculation from the inside out. The [operator reference](docs/user-guide.md#enter-an-operator) lists the names and input rules.
+
+**Watch the precision marker.** Exact rational arithmetic preserves the fraction. A result marked ≈ is approximate, even if displayed as a fraction with a decimal in parentheses. For example, the computed fraction for π represents a finite approximation. Lane formulas may also have different valid inputs or rounding behavior.
+
+![Four lane formulas and their corresponding constructions](docs/lanes.png)
+
+## What can you recover by going backwards?
+
+| Starting point | What to try | What you learn |
+|---|---|---|
+| A value | Search `7/10` in **Inverse** | Which saved or study constructions give this value? |
+| A cell | Search `cell:4,1,5,2` | Which indexed paths end at these counts? |
+| A cell and rank | Search `4,1,5,2#46204` | Which word has this position, and which records use it? |
+| A point in the viewer | Choose **Inverse at point** in ordered or cell mode | Which records match this prefix's exact word or its counts? |
+| An operator and a target | Choose **Recover input** in **Four lanes** | Can the app find an input on the selected branch, keeping the other input fixed? |
+
+An address recovers one **word**. Several records can use it. A result can also have many possible inputs. Squaring either 2 or −2 gives 4, for example. Use the stored inputs, lane and occurrence to identify the particular calculation.
+
+**Solve** proposes candidates from a bounded search. The modified JEPA model (Joint Embedding Predictive Architecture) ranks them by learned similarity. C′ evaluates the candidates and the inverse checks test their encodings. The model's score measures similarity, not proof. Previewing a proposal leaves it unsaved until you choose **Save & load**.
+
+## How the knowledge graph grows
+
+The **Ontology** tab answers questions about relationships. A **node** is an item, such as a term, operator or output. An **edge** is a directed relationship, such as “uses this as its left input.” In `1 + 1`, you can follow the two input positions separately even though both contain 1.
+
+Calculate an expression, open **Ontology**, select a term and choose **Map links**. **Mapped** draws links between the selected records and their positions in the tetrahedron. Choose **View in Pascal 3D** to examine a path. If several records land on one point, cycle through them to inspect each occurrence.
+
+![Mapped view linking groups of records to their positions in the tetrahedron](docs/mapped.png)
+
+Successful calculations are saved locally in your Qt application data directory, normally `~/.local/share/SHADOWS/shadows-v3/`. Identical replays reuse existing records. The graph also has its own encoding for ordered connections. A graph address describes those connections, while a surface address describes syntax and an execution address describes recorded steps.
+
+### What comes with a fresh clone?
+
+The calculator, four lanes, local graph, inverse search, 36 study examples and 597 imported proof bindings work without a model download or a separate app checkout. A proof binding links records. Its presence alone does not establish the mathematical statement.
+
+The optional research snapshot adds the **Whole graph** archive and indexed readings. The snapshot files are absent from this repository. The [historical audit](docs/construction-map.md) records 4,226,230 graph nodes, including sources and references, and 2,897,968 mathematical readings. Of those readings, 2,749,951 have exact signed histories. The rest retain interval, guard or open-input evidence. These counts describe different collections and should not be added together.
+
+If you have the matching files, see [snapshot configuration and limits](docs/user-guide.md#data-and-limits). For local batch generation, see [generating constructions](docs/user-guide.md#generate-constructions-without-using-the-calculator). That guide also explains the difference between the number of calls, the number of primitive events and the factorial refinement setting.
 
 ## Quick start on Omarchy or Arch Linux
 
@@ -31,110 +196,12 @@ For NVIDIA acceleration, install a compatible CUDA toolkit and driver, then run 
 | Calculator, operator lanes, inverse, ontology and tetrahedron | [backend](backend) and [Qt Quick](src) |
 | Operator map, study examples and tests | [data](data) and [tests](tests) |
 
-The calculator, local graph, lane evaluation and inverse search work without a separate checkout or model download. The multi-million-record research archive and personal calculation databases are excluded. Whole-graph archive examples and historical verification counts below require the matching external snapshots. CUDA is optional for ordinary calculations and required for GPU cell sweeps.
+## Build, verify and explore further
 
-[Full inverse audit](docs/inverse-coverage.md) covers the 1,368 two-call combinations in all four lanes and the complete canonical archive. Try `arcsin(pi())` for a complex continuation and `arctan(i())` for a reversible construction with an undefined numeric result.
+- **C′** is the bundled language and compiler used to evaluate generated mathematical programs. The app needs a native linker and executable temporary storage at runtime.
+- **CUDA** accelerates tasks such as checking address inverses and enumerating possible words in a cell. Ordinary calculations and CPU address recovery work without it. **Sweep cell** requires a compatible NVIDIA GPU.
+- **Modified JEPA** learns from the bundled representations locally and ranks proposed constructions. See [engineering notes](docs/engineering.md) for its training inputs and limits.
 
-## Walkthrough
+Run `bin/test` to build the app, run unit tests and exercise the Qt interface with a temporary profile. Archive-dependent tests skip when the snapshot is absent. Use `SHADOWS_TEST_GPU=1 bin/test` for the GPU walkthrough with a compatible build.
 
-1. Calculate `1/5 + (1/2 × 1)`. Select the multiplication row and inspect its operands in postorder. The reference is 7/10. Signed execution lists 17 events with seed ports 0, 0 and 2. The surface and execution words differ.
-2. Open **Four lanes**. Choose any of 36 operators, switch representations, and invert a surface or a call frame. Edit the x and y ports. C′ evaluates all four programs together. Recover input proposes a principal input for a target z while retaining y. Inverse lists saved bindings. Use result commits the selected form to Calculator.
-3. Open **Pascal 3D**. Drag to rotate, scroll to zoom, scrub the prefix and switch between ordered addresses and cells. The colored cloud is a bounded guide. The highlighted trace uses the selected history. Detach opens a second window. Pin freezes the displayed word.
-4. Open **Inverse**. Search `7/10`, a DTBR word, `4,1,8,4#6019114` or a proof ID. Local and study records may share a word. Adjust u to compare the three archived functions while keeping the original value. **Solve** ranks bounded exact proposals. Select a row to preview and explicitly save a candidate. **Sweep cell** runs the original CUDA enumerator. Enter `4,1,8,4` to reproduce the 5,700 valid wires.
-5. **Ontology** follows the active calculation, preview and lane. Calculate again on this tab to follow the next expression while previous constructions remain in the graph. Each term has an occurrence number and an ordered input relationship. Select a term, then **Map links** or **View in Pascal 3D**. For nested calls, the output shows the whole execution and child operators show individual call frames. A literal input has no independent call frame. Exact arithmetic uses subtree surfaces. Local occurrences retain their own identities even when two frames coincide. For nested results **Find constructions** searches saved values, including the displayed complex approximation. This lookup cannot establish a unique mathematical inverse.
-
-   **Browse outputs** lists imported proof bindings and calculator outputs. **Proof events** filters to the imported proof records. Selecting a proof loads its neighbors from the optional external snapshot. You can also enter a node ID and press **Expand**. **Back** restores the prior selection and **Follow calculation** returns directly to the live construction. Use **Graph node** to follow the persisted output to its producing term, inputs, operator and available archive references. A bound output event records a graph relationship. Its mathematical statement can have a different evidence status.
-
-6. **Mapped** draws curves from the four lane formulas, ontology neighbors, spatial records or inverse results onto Pascal geometry. Select an endpoint again to cycle through coincident paths. Open node expands an entity in Ontology. **Map links** then shows its neighborhood. **Trace in Pascal** focuses the exact projected word. **Whole graph** indexes all 4,226,230 nodes and 4,561,662 directed edges. Paste a canonical ID such as `proof:proposition:2_1` or `e:proof:proposition:2_1:produces` and click Locate. Choose a block class, occurrence and port for reverse navigation. The separate spatial archive loads all 8,357 records together. Inverse mapping draws all returned candidates.
-
-### Growing the graph
-
-The immutable snapshot contains 4,226,230 canonical nodes and 4,561,662 directed edges. The calculator extends it with indexed SQLite nodes, directed edges and inverse keys in the user profile. The worker reads both stores together. The Whole graph view adds the new address groups to the canonical block classes. A shared projection is an address match and carries no claim of mathematical equivalence.
-
-The separate [construction index](docs/construction-map.md) exposes 2,897,968 archive readings in Ontology, Whole graph and Inverse. Its counts are independent of the writable ledger.
-
-The 597 original outputs are the imported proof-to-declaration bindings. Their evidence stays attached to those records. Each new exact calculation or accepted candidate adds one output. Each four-lane replay adds one output per distinct lane. The identity includes the source, lane, bound ports, surface, mode and raw result, so a changed numerical result can coexist with an older evaluation. Repeating an identical replay reuses the same nodes. Failed requests, unaccepted solver proposals and read-only previews do not add output bindings. Each successful replay saves its nodes, input ports, operator links, output and inverse keys in the same transaction as its receipt. Existing receipts are imported on startup.
-
-All 36 catalog IDs use the archive's construction crosswalk when available. Scoped references to mathematical declarations are traversable in both directions for the operator names matched in the source crosswalk. Other terms retain their catalog and execution links without inferring a theorem. **Whole graph** includes the active catalog anchors. The separate spatial archive remains searchable by address.
-
-In **Pascal 3D**, click a point or scrub to a prefix and choose **Inverse at point**. Ordered mode searches the exact word. Cell mode searches every indexed binding at those four counts, across ranks. In **Inverse**, type a DTBR word, a zero-based address such as `2,0,1,2#0`, or `cell:2,0,1,2`. A matching canonical frame opens its block class with occurrence and port controls. Use **Open node** to enter a stored construction.
-
-The calculator displays the fraction first and a decimal rendering in parentheses. Exact rational results stay exact. π and e retain their symbolic names. The C′ kernels refine their enclosures at degree 24 before the existing 12-place quantization. The displayed fraction is the computed approximation to an irrational constant. Different lane formulas can round differently. Editable expressions retain the text entered by the user.
-
-![Graph incidence and reverse lookup](docs/whole.png)
-
-![Mapped universe](docs/mapped.png)
-
-## Enter an operator
-
-Use one call with rational ports such as `sin(1/2)`, `log(2,8)`, `arcosh(3/2)` or `pow(2,3)`. Port fields accept integers, decimals and fractions. Named calls run all four representations. The original arithmetic editor still accepts nested expressions such as `(1/2+3)*4`. Combine the operators with parentheses, rational literals, unary signs, +, −, ×, / and ^. Try `sin(avg(sqr(1/2),sqrt(1/4)))` or `exp(i()*pi())`. Enter `sin(x)+cos(y)` and edit the x and y bindings in Four lanes. Use **Project** to evaluate a nested expression at the selected class depth, then **Matrix** to step through the retained generations. A selected occurrence is numbered in postorder. A source lookup uses the concrete bound expression.
-
-![Recursive class matrix](docs/classes.png)
-
-The factorial selector applies to ordered class refinement on the current expression. A fixed partition gives the class assignment at all larger depths. This is separate from the number of primitive events in the expression. Large expressions incur quadratic storage per generation and cubic work per refinement. The UI supports N from 0 through 1,000. The parser has no fixed nesting depth. Feasibility depends on memory, numeric range, C′ execution time and the valid domain of each intermediate operation. Complex intermediates are supported for a subset of the real catalogue. A failed check returns an error. **Recover input** solves a single catalogue operator. Use the stored inverse search for complete nested constructions.
-
-| Arity | Names |
-| --- | --- |
-| Constants | one(), neg1(), two(), pi(), e(), i() |
-| One input | x, y, exp, ln, inv, half, minus, sqrt, sqr, sigma, sin, cos, tan, arcsin, arccos, arctan, sinh, cosh, tanh, arsinh, arcosh, artanh |
-| Two inputs | add, sub, mul, div, log, pow, avg, hypot |
-
-The four programs share the catalog domain displayed in the lane editor. For example, log takes the base first. Analytic values marked ≈ are numerical approximations. A real inverse can be nonunique, and the target field searches for a rational approximation on the chosen branch. Hypot uses the nonnegative branch. Constants check their target without recovering a variable. Look up the saved word to explore alternative histories. The Δ value measures JEPA latent prediction distance, not a mathematical error bound.
-
-![Four programs](docs/lanes.png)
-
-![Pascal view](docs/pascal.png)
-
-## Build and test
-
-Use Qt 6 base and declarative with Quick Controls Material, qmake6, make, GCC and binutils, Python 3.12+ with NumPy and SQLite JSON support, and desktop-file-utils. The desktop worker uses /usr/bin/python. On Wayland install the matching Qt Wayland plugin. C′ needs the native linker and executable temporary storage at runtime. If nvcc is available, the build also compiles four CUDA 13 binaries targeting sm_120. Tested on an RTX 5070 Laptop GPU. CPU rank inversion works without CUDA. Cell sweep requires CUDA.
-
-```sh
-bin/build
-bin/test
-SHADOWS_TEST_GPU=1 bin/test
-PYTHONPATH=backend OPENBLAS_NUM_THREADS=1 SHADOWS_TEST_GPU=1 python tests/qualify.py > build/qualification.json
-SHADOWS_GRAPH=../SHADOWS.sqlite3 PYTHONPATH=backend python tests/verify_incidence.py
-SHADOWS_GRAPH=../SHADOWS.sqlite3 PYTHONPATH=backend OPENBLAS_NUM_THREADS=1 SHADOWS_TEST_GPU=1 python tests/qualify_nested.py
-bin/install
-```
-
-The test command builds, runs unit tests and exercises the native calculator, inverse, lane, ontology, Pascal and mapped screens with an isolated temporary user profile. Screenshots land in the ignored build directory. The GPU variant also requires the reference cell sweep. External data tests skip without SHADOWS_GRAPH. For linting run `ruff check backend tests`. The hand-written Python and QML are formatted with Ruff and qmlformat. The original JEPA source slice is retained separately.
-
-| Shortcut | Action |
-|---|---|
-| Enter in editor or Ctrl+Enter | Calculate |
-| Ctrl+F | Focus inverse search |
-| Escape | Cancel work or return to the reference |
-| Ctrl+Z and Ctrl+Shift+Z | Undo and redo text edits |
-| Tab and Shift+Tab | Navigate controls |
-
-## Data and limits
-
-The Git repository includes the lane and output map and the 36-wire study. The user-local installer installs runtime files in the local lib/shadows-v3 subtree and records a path to the optional neighboring SHADOWS.sqlite3 when present. Point SHADOWS_GRAPH to a different compatible archive to override it. Archive arithmetic also needs Semantics/packets.sqlite3 beside the graph. The optional spatial and incidence overlays use Semantics/spatial.sqlite3 and Closure/incidence.sqlite3 under that same snapshot directory. All open read-only. No graph data is duplicated in the source tree. The graph inspector reads all incident relationships. Whole graph requires the matching incidence overlay. With Constructions.sqlite3 and its matching Semantics files, readings are paged in groups of 100 through the entire result set. The legacy packet fallback shows up to 100 arithmetic records from the first 2,000 exact matches. The local index returns up to 100 records per query.
-
-Local receipts persist in the Qt application data directory under SHADOWS/shadows-v3. Successful calculations save automatically. Proposals require Save & load. A draft restores the last accepted arithmetic expression. Editing a draft does not change the displayed result until calculation succeeds. Arithmetic history uses the surface spelling as identity. Lane receipts are indexed separately by operator, representation and both rational bindings. All four successful lane results are stored together. The 270 ms input debounce coalesces edits. Processing time depends on the native compiler and GPU availability. Multiple inputs can lower to the same spelling. The pin retains the word for the lifetime of the window. There is no document synchronization service.
-
-Named ports accept absolute values up to 1,000 and denominators up to 1,000,000 subject to the common domain, the analytic kernel and numerical agreement. The original bounded arithmetic path accepts inputs limited to 256 characters, literal integers 0–256, bounded AST size and surface length 512. Zero and unary minus lower through subtraction. Signed replay has a separate size guard of 12,000 recipe bytes and 2,048 units. A guard preserves the exact surface result and marks the history unavailable. Interactive GPU inverse checking covers words through 118 symbols. The offline construction verifier supports 320 symbols. Longer words use CPU arbitrary precision. Sweep supports depth through 32 with at most 20 million orderings. It lists arithmetic readings, which can differ in number from all valid grammar wires.
-
-![Inverse search](docs/inverse.png)
-
-See [engineering notes](docs/engineering.md) for ownership, model scope and provenance. See the [MIT license](LICENSE) and [Omacut attribution](docs/Omacut-LICENSE.txt).
-
-### Generate constructions without using the calculator
-
-Run `bin/populate` from the source checkout with a working C′ build and CUDA device. It uses the Qt profile by default. Set `--profile` to a scratch directory for a separate run. The default indices are 30, 60 and 90. Use `--indices 30 60 90` to select them explicitly. The worker pool defaults to eight processes. Use a fresh `--stage` file when changing kernels or model configuration. Reusing the same staging file resumes prior computations, and `--retry` rechecks refused jobs. The generated report records refusals and the scope of the run. The original snapshot remains read-only.
-
-In **Ontology**, select **generated**. In **Inverse**, search `generated:90`, `generated:sin`, `generated:chain` or `generated:pair`. Select an output to see its class counts and projection. **Replay** evaluates its stored expression again. **Inverse at address** returns all matching bindings. A shared frame can have many valid preimages.
-
-The generator takes one concrete seed per elementary operator. It tries each operator as a child in each available operand position, keeping the other port bound. For inputs outside the shared real domain, it checks a principal continuation or an explicit singularity guard and also tries alternate real bindings. Deep chains begin with each of the 36 seeds and extend through a bounded set of analytic continuations. The modified JEPA scores candidate two-call surfaces across the four lanes and ranks completed histories. Its scores never certify an inverse. C′ evaluates the bound calls and the independent numerical reference checks lane agreement.
-
-The N! parameter selects the refinement horizon for the ordered pair partition of each construction. Every round retains the old color. Once refinement leaves the number of classes unchanged or every pair is a singleton, subsequent iterations preserve the partition. The generator checks stabilization by the smallest requested horizon. The same partition therefore holds at every requested larger horizon. Materialized chain lengths are N operator calls, with DTBR event counts recorded separately. This finite generation strategy does not enumerate all expressions of factorial length.
-
-Generated outputs are published in one transaction after the four-lane checks. The GPU inverts each segment surface and frame and checks consecutive blocks of up to 118 symbols for the composite words. Arbitrary-precision CPU unranking verifies each entire composite word. An independent decoder recovers the bound tree and compares primitive sites and endpoints to the event stream. The inverse identifies a construction using its retained history and occurrence information. It cannot infer a unique equation from a value alone.
-
-To audit a published database, run `PYTHONPATH=backend python tests/audit_generation.py /path/to/receipts.db`. This checks every generated output, ordered operand edge, producing term, frame and inverse key. The qualification run is recorded in [the batch report](docs/generation-audit.json). Its before and after counts refer to an empty staging profile. The batch keeps alternate real-domain bindings alongside primary inputs. Publication requires complete coverage and no refusals.
-
-## Component audit
-
-See the [workflow audit](docs/component-audit.md) and [machine-readable component graph](docs/components.json). Regenerate the graph with `python tests/test_components.py` after changing source anchors. In Ontology, choose a linked address and use **Preview receipt** to inspect a retained result. Nested inverse previews preserve the calculator draft until **Use result**. The generation verifier uses a temporary SQLite snapshot, so allow free space for one profile copy.
+[Full walkthrough and shortcuts](docs/user-guide.md) · [Inverse coverage](docs/inverse-coverage.md) · [Component audit](docs/component-audit.md) · [MIT license](LICENSE) · [Omacut attribution](docs/Omacut-LICENSE.txt)
