@@ -4,6 +4,7 @@
   "name": "SHADOWS v3 Launcher",
   "version": "1.0.0",
   "author": "NB11B",
+  "license": "MIT",
   "description": "Open the separately installed SHADOWS v3 mathematics lab from the Omarchy bar. Requires shadows-v3 on PATH.",
   "kinds": ["bar-widget"],
   "entryPoints": {

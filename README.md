@@ -193,7 +193,17 @@ The [shell plugin](manifest.json) adds a △ button to the bar. Clicking it runs
 omarchy plugin add https://github.com/NB11B/shadows-v3.git --enable
 ```
 
-The launcher uses the Omarchy bar API. It does not build the app, install dependencies or read your calculation history. To hide the button, run `omarchy plugin disable nb11b.shadows-v3`. The desktop app remains installed.
+The launcher is an [MIT-licensed](LICENSE) Omarchy bar widget. It requires Omarchy's Quickshell bar and the separately installed `shadows-v3` executable on the shell's PATH. Its only action is to ask the bar to run that fixed command on a left click. It does not install dependencies, access the network or read your calculation history.
+
+### Remove the launcher
+
+Run `omarchy plugin disable nb11b.shadows-v3` to hide the button temporarily. To remove the plugin checkout, run the following command.
+
+```sh
+omarchy plugin remove nb11b.shadows-v3
+```
+
+The desktop application and your saved calculations remain in place.
 
 ## Included in this repository
 
