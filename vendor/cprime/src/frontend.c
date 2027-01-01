@@ -24,6 +24,23 @@ static const Builtin builtins[]={
     {"input_offset",RATIO,0,0,{RATIO}},
     {"receive",RATIO,0,1,{RATIO}},
     {"clearcells",RATIO,0,1,{RATIO}},
+    {"rget",RATIO,0,1,{RATIO}},
+    {"rset",RATIO,0,2,{RATIO,RATIO}},
+    {"rclear",RATIO,0,1,{RATIO}},
+    {"rnum",RATIO,0,1,{RATIO}},
+    {"rden",RATIO,0,1,{RATIO}},
+    {"argc",RATIO,0,0,{RATIO}},
+    {"arg_byte",RATIO,0,2,{RATIO,RATIO}},
+    {"open_file",RATIO,0,1,{RATIO}},
+    {"close_file",RATIO,0,1,{RATIO}},
+    {"read_byte",RATIO,0,1,{RATIO}},
+    {"unread_byte",RATIO,0,2,{RATIO,RATIO}},
+    {"read_ratio",RATIO,0,1,{RATIO}},
+    {"put_byte",RATIO,0,1,{RATIO}},
+    {"eput_byte",RATIO,0,1,{RATIO}},
+    {"print_raw",RATIO,0,1,{RATIO}},
+    {"eprint_raw",RATIO,0,1,{RATIO}},
+    {"halt",RATIO,0,1,{RATIO}},
     {"syncout",RATIO,0,1,{RATIO}},
     {"arg",RATIO,0,1,{RATIO}}, {"floor",RATIO,0,1,{RATIO}},
     {"numerator",RATIO,0,1,{RATIO}}, {"sqrt_exact",RATIO,0,1,{RATIO}},
@@ -84,7 +101,9 @@ static void tokenize(const char *p){
                  (p[0]==':' && p[1]==':') ||
                  (p[0]=='!' && p[1]=='=') ||
                  (p[0]=='&' && p[1]=='&') ||
-                 (p[0]=='|' && p[1]=='|')){
+                 (p[0]=='|' && p[1]=='|') ||
+                 (p[0]=='<' && p[1]=='=') ||
+                 (p[0]=='>' && p[1]=='=')){
             p+=2;
         }else if(*p=='.' && isdigit((unsigned char)p[1])){
             fail("%s:%u:%u: invalid character 0x%02x (decimal literals are not supported)",source_name,ln,c,(unsigned char)*p);
@@ -1196,7 +1215,7 @@ static ExprVal atom(int r){
 static int op_prec(const char *s){
     if(!strcmp(s,"||"))return 1;
     if(!strcmp(s,"&&"))return 2;
-    if(!strcmp(s,"==")||!strcmp(s,"!=")||!strcmp(s,"<"))return 3;
+    if(!strcmp(s,"==")||!strcmp(s,"!=")||!strcmp(s,"<")||!strcmp(s,">")||!strcmp(s,"<=")||!strcmp(s,">="))return 3;
     if(!strcmp(s,"+")||!strcmp(s,"-"))return 4;
     if(!strcmp(s,"*")||!strcmp(s,"/"))return 5;
     return 0;
@@ -1253,14 +1272,25 @@ static ExprVal expression(int r,int minimum){
             left=(!strcmp(s,"!="))?emit_bool_not(r,eqv):eqv;
             continue;
         }
-        // Less-than
-        if(!strcmp(s,"<")){
+        // Ordering comparisons: <, >, <=, >=
+        if(!strcmp(s,"<") || !strcmp(s,">") || !strcmp(s,"<=") || !strcmp(s,">=")){
             if(left.type_id!=right.type_id)
                 error_at(pos,"cannot compare %s with %s",sem_type_name(left.type_id),sem_type_name(right.type_id));
             if(left.type_id!=TID_RATIO && !(lst->kind==TK_QUANTITY && lst->base_tid==TID_RATIO))
-                error_at(pos,"'<' requires ratio or quantity<ratio, Unit>");
-            int v=emit_op("lt",BOOL,r,left.slots[0],right.slots[0]);
-            left=(ExprVal){make_single_slot(v),TID_BOOL,prov};
+                error_at(pos,"'%s' requires ratio or quantity<ratio, Unit>",s);
+            if(!strcmp(s,"<")){
+                int v=emit_op("lt",BOOL,r,left.slots[0],right.slots[0]);
+                left=(ExprVal){make_single_slot(v),TID_BOOL,prov};
+            }else if(!strcmp(s,">")){
+                int v=emit_op("lt",BOOL,r,right.slots[0],left.slots[0]);
+                left=(ExprVal){make_single_slot(v),TID_BOOL,prov};
+            }else if(!strcmp(s,"<=")){
+                int v=emit_op("lt",BOOL,r,right.slots[0],left.slots[0]);
+                left=emit_bool_not(r,(ExprVal){make_single_slot(v),TID_BOOL,prov});
+            }else{
+                int v=emit_op("lt",BOOL,r,left.slots[0],right.slots[0]);
+                left=emit_bool_not(r,(ExprVal){make_single_slot(v),TID_BOOL,prov});
+            }
             continue;
         }
         // Addition / Subtraction (S07-07: exact dimensional match required!)
@@ -1458,7 +1488,7 @@ static bool statement(void){
         for(int i=0;i<n_outer;i++)pre_prov[i]=locals.data[i].prov;
         bool yes=block();if(yes)jump(end);mark(no);
         for(int i=0;i<n_outer;i++){then_prov[i]=locals.data[i].prov;locals.data[i].prov=pre_prov[i];}
-        bool other=!eat("else") || block();
+        bool other=!eat("else") || (is("if") ? statement() : block());
         if(yes)mark(end);
         if(yes && other){
             for(int i=0;i<n_outer;i++)locals.data[i].prov=then_prov[i] & locals.data[i].prov;

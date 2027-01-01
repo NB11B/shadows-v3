@@ -1,0 +1,5 @@
+// DTBR + CPRIME_VERIFY_UNDO rollback regression test
+ratio z = dt_init(1);
+// Force rollback by calling B on invalid/unsplit state or returning 0 in atomic
+ratio bad = D(999);
+print(bad);

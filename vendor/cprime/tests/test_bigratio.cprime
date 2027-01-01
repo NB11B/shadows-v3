@@ -1,0 +1,60 @@
+// Regression test for arbitrary-precision exact rationals in C' cells, rbuf, and arithmetic.
+ratio fact(ratio n) {
+    ratio acc = 1;
+    ratio i = 2;
+    while (i <= n) {
+        acc = acc * i;
+        i = i + 1;
+    }
+    return acc;
+}
+
+ratio pow_int(ratio base, ratio exp) {
+    ratio acc = 1;
+    ratio i = 0;
+    while (i < exp) {
+        acc = acc * base;
+        i = i + 1;
+    }
+    return acc;
+}
+
+// 1. 100! / 99! = 100 stored in cell and rbuf
+ratio f100 = fact(100);
+ratio f99 = fact(99);
+ratio z = writecell(0, 0, f100);
+z = writecell(0, 1, f99);
+ratio q100 = cell(0, 0) / cell(0, 1);
+print(q100);
+
+// 2. LONG_MAX + 1 overflow promotion in arithmetic, cell, and rbuf
+ratio lmax = 9223372036854775807;
+ratio lmax1 = lmax + 1;
+z = writecell(1, 0, lmax1);
+z = rset(0, lmax1);
+print(cell(1, 0) - lmax);
+print(rget(0) - lmax);
+
+// 3. 200+ digit numerator & denominator product stored in cell and rbuf
+// a = (3^450 + 1) / (7^250 + 1)  (num ~215 digits, den ~212 digits)
+// b = (5^300 + 3) / (11^200 + 7) (num ~210 digits, den ~209 digits)
+ratio a = (pow_int(3, 450) + 1) / (pow_int(7, 250) + 1);
+ratio b = (pow_int(5, 300) + 3) / (pow_int(11, 200) + 7);
+z = writecell(2, 0, a);
+z = writecell(2, 1, b);
+z = rset(1, a * b);
+ratio prod = cell(2, 0) * cell(2, 1);
+print(prod == rget(1));
+print(prod / b == a);
+print(rnum(prod));
+print(rden(prod));
+
+// 4. Harmonic sum H_60 stored across rbuf and summed
+ratio k = 1;
+ratio h = 0;
+while (k <= 60) {
+    z = rset(10 + k, 1 / k);
+    h = h + rget(10 + k);
+    k = k + 1;
+}
+print(h);

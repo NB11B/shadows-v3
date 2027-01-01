@@ -1,13 +1,13 @@
 // Single-threaded, per-process DTBR transactions. Undo keys are stable across
 // table reallocations. No cell address is retained in the undo log.
 #include <setjmp.h>
-typedef struct {size_t row,col; long old;} Undo;
+typedef struct {size_t row,col; CellVal old;} Undo;
 static struct {
     int active;
     size_t count,cap,watermark,history,event_mark;
     Event *event_copy;
     Undo *log;
-    long (*oracle)[32];
+    CellVal (*oracle)[32];
     size_t *head_copy;
     int audited;
     FILE *stream;
@@ -16,6 +16,13 @@ static struct {
     cp_region *base;
     jmp_buf escape;
 } tx;
+static void tx_free_oracle(void){
+    if(tx.oracle){
+        for(size_t i=0;i<tx.watermark;i++)
+            for(size_t j=0;j<32;j++)cell_clear(&tx.oracle[i][j]);
+        free(tx.oracle);tx.oracle=NULL;
+    }
+}
 static void begin_tx(void){
     if(tx.active)cp_fail("NESTED_TRANSACTION");
     tx.event_mark=last_event;tx.history=used;tx.base=cp_top;tx.count=0;tx.watermark=high;
@@ -31,16 +38,17 @@ static void begin_tx(void){
         memcpy(tx.head_copy,heads,sizeof heads);
     }
     if(tx.audited && high){
-        tx.oracle=malloc(high*sizeof(*table));
+        tx.oracle=calloc(high,sizeof(*table));
         if(!tx.oracle)cp_fail("UNDO_ORACLE_ALLOC");
-        memcpy(tx.oracle,table,high*sizeof(*table));
+        for(size_t i=0;i<high;i++)
+            for(size_t j=0;j<32;j++)tx.oracle[i][j]=cell_clone(table[i][j]);
     }
     tx.text=NULL;tx.length=0;
     tx.stream=open_memstream(&tx.text,&tx.length);
     if(!tx.stream)cp_fail("UNDO_STREAM_ALLOC");
     tx.active=1;
 }
-static void remember(size_t row,size_t col,long old){
+static void remember(size_t row,size_t col,CellVal old){
     if(tx.count==tx.cap){
         size_t n=tx.cap?2*tx.cap:256;
         if(n<=tx.cap || n>SIZE_MAX/sizeof(Undo))cp_fail("UNDO_LIMIT");
@@ -55,6 +63,7 @@ static void rollback_tx(void){
     tx.active=0;
     while(tx.count){
         Undo u=tx.log[--tx.count];
+        cell_clear(&table[u.row][u.col]);
         table[u.row][u.col]=u.old;
     }
     if(last_event>tx.event_mark)
@@ -64,13 +73,14 @@ static void rollback_tx(void){
     if(tx.audited && last_event && memcmp(tx.event_copy,events+1,last_event*sizeof(Event)))abort();
     if(tx.audited){
         if(used!=tx.history || memcmp(tx.head_copy,heads,sizeof heads))abort();
-        if(tx.watermark && memcmp(tx.oracle,table,tx.watermark*sizeof(*table)))abort();
+        for(size_t i=0;i<tx.watermark;i++)
+            for(size_t j=0;j<32;j++)if(!cell_eq_cell(tx.oracle[i][j],table[i][j]))abort();
         for(size_t i=tx.watermark;i<high;i++)
-            for(size_t j=0;j<32;j++)if(table[i][j])abort();
+            for(size_t j=0;j<32;j++)if(!cell_is_zero(table[i][j]))abort();
         fputs("UNDO_VERIFIED\n",stderr);
     }
     high=tx.watermark;
-    free(tx.event_copy);tx.event_copy=NULL;free(tx.head_copy);tx.head_copy=NULL;free(tx.oracle);tx.oracle=NULL;
+    free(tx.event_copy);tx.event_copy=NULL;free(tx.head_copy);tx.head_copy=NULL;tx_free_oracle();
     if(tx.stream)fclose(tx.stream);
     tx.stream=NULL;free(tx.text);tx.text=NULL;
 }
@@ -79,8 +89,10 @@ static void publish_tx(void){
     if(fclose(tx.stream))bad=1;
     tx.stream=NULL;
     if(bad)cp_fail("TX_OUTPUT");
-    tx.active=0;tx.count=0;
-    free(tx.event_copy);tx.event_copy=NULL;free(tx.head_copy);tx.head_copy=NULL;free(tx.oracle);tx.oracle=NULL;
+    tx.active=0;
+    for(size_t i=0;i<tx.count;i++)cell_clear(&tx.log[i].old);
+    tx.count=0;
+    free(tx.event_copy);tx.event_copy=NULL;free(tx.head_copy);tx.head_copy=NULL;tx_free_oracle();
     if(tx.length && fwrite(tx.text,1,tx.length,stdout)!=tx.length)cp_fail("PUBLISH_IO");
     free(tx.text);tx.text=NULL;
 }
@@ -106,27 +118,33 @@ void rt_atomic(Value *out,cp_region *owner,const Value **args,Body body){
         body(out,owner,args);
         rt_guard(out);
         publish_tx();
-        break;
-    case 20:rollback_tx();out->h=0;out->ratio=cp_small(0);break;
-    case 22:rollback_tx();out->h=0;out->ratio=cp_small(-2);break;
-    case 21:rollback_tx();out->h=0;out->ratio=cp_small(-1);break;
-    default:abort();
+        return;
+    case 20:
+        rollback_tx();out->ratio=cp_small(0);return;
+    case 21:
+        rollback_tx();out->ratio=cp_small(-1);return;
+    case 22:
+        rollback_tx();out->ratio=cp_small(-2);return;
     }
+    abort();
 }
-extern int cprime_entry(Value *,cp_region *,const Value **);
 extern const int cp_program_atomic;
+extern int cprime_entry(Value *,cp_region *,const Value **);
 static int run_program(void){
-    if(!cp_program_atomic)return cprime_entry(NULL,NULL,NULL);
+    Value unused={0};cp_region root;cp_open(&root);
+    if(!cp_program_atomic){int s=cprime_entry(&unused,&root,NULL);cp_close(&root);return s;}
     begin_tx();
     switch(setjmp(tx.escape)){
     case 0:{
-        int status=cprime_entry(NULL,NULL,NULL);
-        if(status)rollback_tx();else publish_tx();
-        return status;
+        int s=cprime_entry(&unused,&root,NULL);
+        publish_tx();cp_close(&root);return s;
     }
-    case 20:rollback_tx();return 20;
-    case 22:rollback_tx();return 22;
-    case 21:rollback_tx();return 21;
-    default:abort();
+    case 20:
+        rollback_tx();cp_close(&root);return 20;
+    case 21:
+        rollback_tx();cp_close(&root);return 21;
+    case 22:
+        rollback_tx();cp_close(&root);return 22;
     }
+    abort();
 }
